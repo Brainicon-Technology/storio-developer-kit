@@ -95,6 +95,46 @@ Every SDK method (SDK 1.1.0) is used by at least one sample page, except `apiFet
 
 Keep the pages your design needs, delete the rest (the route folder, its View, its `use<Page>Text` hook, its content file and its `editorPages` entry), and remove the matching modules from `features`.
 
+### Bring your own design
+
+The sample pages show **how** a page connects to Storio, not how it must look. Replace their design completely.
+
+**Change freely:**
+
+- all markup, layout and components: grids, sliders, tabs, accordions, cards, animations;
+- styling: Tailwind classes, CSS, fonts, spacing, breakpoints, dark sections, any UI or animation library;
+- which pages exist and in what order sections appear; split one section into several, or merge them;
+- `src/components/site/` (header, footer, promotion bar) and the root layout;
+- the default texts and images in `src/content/*.json`.
+
+**Keep, so schools can still edit the page:**
+
+| Keep | Why |
+| :--- | :--- |
+| `<CmsSection>` around each section, `<CmsField>` around each static text, image and icon | the pencils (section 6) |
+| texts read through the page's `use<Page>Text()` hook | the school's saved values |
+| school data loaded by the loaders in `src/lib/` | Rule 1, error-safe, typed |
+| colours through the theme classes (`bg-brand`, `text-accent`, `text-ink`, `bg-page`, `bg-surface`) | Theme settings recolour the site |
+| manifest, content files and code in sync | the backend refuses unknown fields |
+
+Example: the same editable heading in two designs. Only the classes and the surrounding markup change:
+
+```tsx
+// Design A: centred hero
+<h1 className="text-center text-5xl font-extrabold text-ink">
+  <CmsField path="title" label="Title">{hero.title}</CmsField>
+</h1>
+
+// Design B: split layout, gradient text, your own component
+<FadeIn>
+  <h1 className="bg-gradient-to-r from-brand to-accent bg-clip-text text-7xl font-black text-transparent lg:text-left">
+    <CmsField path="title" label="Title">{hero.title}</CmsField>
+  </h1>
+</FadeIn>
+```
+
+Need a new text, image or list for your design? Add the field to the page's content file, run `npm run editor:sync`, and wrap it in `<CmsField>` (section 4). `npm run storio:check` tells you when something is no longer editable.
+
 ---
 
 ## 3. Set your template id first
@@ -281,6 +321,25 @@ Use these classes instead of fixed colours (`bg-green-700`), or Theme settings w
 **SEO.** The title template and default description come from the school's settings (`siteMetadata()`); each page adds its own from its `seo` section (`pageMetadata()`).
 
 **Menu links never 404.** A school keeps its menus when it switches templates, so its saved header menu and dashboard navigation may still point to the previous template's URLs (`/notice`, `/blog`...). `src/lib/routes.ts` maps each menu link to a page of this template (`LEGACY_ROUTES`) or leaves it out, and `next.config.ts` redirects those old URLs. When you add a page, list it in `editorPages` (or in `OTHER_ROUTES` in `routes.ts` if it is not an editor page), or menu links to it are dropped.
+
+---
+
+## 7.1 SEO on every school's site
+
+The template runs on many schools' domains, so SEO is built from each request, never hardcoded (`src/lib/seo.ts`):
+
+| What | Where it comes from |
+| :--- | :--- |
+| Site title, default description, keywords, share image | the school's settings (dashboard: Settings > SEO): `seo_title`, `seo_description`, `seo_keywords`, `og_image_url` (falls back to the site title, tagline and logo) |
+| Each page's title, description, keywords, share image | the page's editable `seo` section (`pageMetadata('<id>-<name>')`) |
+| A record page's title, description, image (`/blogs/<slug>`, `/activities/<slug>`...) | the record itself (`recordMetadata(path, record, '<id>-<x>-detail')`); empty fields fall back to that detail page's `seo` section |
+| Canonical URL, Open Graph and Twitter cards | added by `pageMetadata` / `recordMetadata` on the school's own domain (`siteUrl()`) |
+| `noindex` for the whole site | the school's **allow indexing** switch (`allow_indexing`) |
+| Google Search Console verification | `google_site_verification` |
+| `/robots.txt` (`src/app/robots.ts`) | allows all except preview routes, points to the sitemap; disallows all when indexing is off and in Standalone Preview |
+| `/sitemap.xml` (`src/app/sitemap.ts`) | every editor page, every record page and the school's custom pages |
+
+These settings fields come from the live API but are not in SDK 1.1.0's `StorioSettingsResponse` yet: `schoolSeo()` reads and checks them. A new page needs only `pageMetadata('<key>')` (or `recordMetadata` for a record page) and, if it's public, an entry in the sitemap.
 
 ---
 

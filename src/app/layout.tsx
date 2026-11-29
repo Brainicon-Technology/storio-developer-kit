@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { CmsProviders } from "@/components/cms/CmsProviders";
 import { siteMetadata } from "@/lib/seo";
-import { resolveTenant } from "@/lib/tenant";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,13 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Site-wide SEO (title template, description, favicon) comes from the school's settings.
-// Each page adds its own from its editable "seo" section (see src/lib/seo.ts).
+// Site-wide SEO (title template, defaults, share card, indexing, favicon) comes from the school's
+// settings. Each page adds its own from its editable "seo" section (see src/lib/seo.ts).
 export async function generateMetadata(): Promise<Metadata> {
-  const { host, isStandalone } = await resolveTenant();
-  const base = await siteMetadata("Storio Template");
-  // metadataBase turns relative share-image paths into the full URLs social networks need.
-  return { ...base, metadataBase: new URL(isStandalone ? "http://localhost:3000" : `https://${host}`) };
+  return siteMetadata("Storio Template");
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

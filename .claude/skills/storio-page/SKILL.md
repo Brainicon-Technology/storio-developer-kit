@@ -106,8 +106,10 @@ Copy the closest sample View. Rules (the checker enforces each one):
 
 Copy `src/app/(site)/staff/page.tsx`:
 
-- `generateMetadata()` returns `pageMetadata('<id>-<name>')` (the editable `seo` section). Type C
-  builds metadata from the record instead.
+- `generateMetadata()` returns `pageMetadata('<id>-<name>')` (the editable `seo` section, canonical,
+  share card). Types C and D return `recordMetadata('/<list>/<slug>', { title, description, image })`.
+- A public page goes in `src/app/sitemap.ts` (editor routes are added automatically; add record pages).
+- Never hardcode a domain: use `siteUrl()` from `src/lib/seo.ts`.
 - Load school data with loaders (`await resolveTenant()`, then `Promise.all`), pass it as props.
 - Detail pages call `notFound()` when the record is missing.
 
@@ -158,8 +160,9 @@ Copy the activity files (see `src/lib/preview.ts`):
    `<EmptyInEditor>`). Copy `ActivityDetailView.tsx`.
 4. `src/app/(site)/<list>/preview/page.tsx`: copy `activities/preview/page.tsx`
    (`editorPreviewOnly()`, `previewMetadata()`, loads the first record).
-5. `src/app/(site)/<list>/[slug]/page.tsx` renders the same View; its metadata spreads
-   `pageMetadata('<id>-<x>-detail')` under the record's title. Add `'/<list>/[slug]'` to
+5. `src/app/(site)/<list>/[slug]/page.tsx` renders the same View; its metadata is
+   `recordMetadata('/<list>/<slug>', { title, description, image }, '<id>-<x>-detail')`. Add the records
+   to `src/app/sitemap.ts`. Add `'/<list>/[slug]'` to
    `OTHER_ROUTES` in `src/lib/routes.ts`.
 
 Texts a visitor sees only after an action (a form's success message) go in an editor-only panel

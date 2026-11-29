@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { JobDetailView } from '@/components/views/JobDetailView';
 import { htmlToText } from '@/components/site/RichText';
 import { loadJob } from '@/lib/careers';
-import { pageMetadata } from '@/lib/seo';
+import { recordMetadata } from '@/lib/seo';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -15,8 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/careers/[slug]'>)
   const { slug } = await params;
   const job = await loadJob(slug, await resolveTenant());
   if (!job) return {};
-  const base = await pageMetadata('template-0-starter-job-detail');
-  return { ...base, title: job.title, description: htmlToText(job.description).slice(0, 160) || base.description };
+  return recordMetadata(`/careers/${encodeURIComponent(slug)}`, { title: job.title, description: htmlToText(job.description) }, 'template-0-starter-job-detail');
 }
 
 export default async function JobDetailPage({ params }: PageProps<'/careers/[slug]'>) {

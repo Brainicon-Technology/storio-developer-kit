@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+
+import { recordMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
 import { CustomPageView } from '@/components/views/CustomPageView';
@@ -14,12 +16,12 @@ export async function generateMetadata({ params }: PageProps<'/page/[slug]'>): P
   const { slug } = await params;
   const page = await loadCustomPage(slug, await resolveTenant());
   if (!page) return {};
-  return {
+  return recordMetadata(`/page/${encodeURIComponent(slug)}`, {
     title: page.meta_title || page.title,
-    description: page.meta_description || customPageText(page).slice(0, 160),
-    keywords: page.keywords || undefined,
-    openGraph: page.featured_image ? { images: [page.featured_image] } : undefined,
-  };
+    description: page.meta_description || customPageText(page),
+    keywords: page.keywords,
+    image: page.featured_image,
+  });
 }
 
 export default async function CustomPage({ params }: PageProps<'/page/[slug]'>) {

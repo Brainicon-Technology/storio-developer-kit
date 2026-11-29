@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
+import { htmlToText } from '@/components/site/RichText';
+import { recordMetadata } from '@/lib/seo';
+
 import { NoticeDetailView } from '@/components/views/NoticeDetailView';
 import { loadNotice } from '@/lib/notices';
 import { resolveTenant } from '@/lib/tenant';
@@ -12,7 +15,8 @@ import { resolveTenant } from '@/lib/tenant';
 export async function generateMetadata({ params }: PageProps<'/notices/[id]'>): Promise<Metadata> {
   const { id } = await params;
   const notice = await loadNotice(id, await resolveTenant());
-  return notice ? { title: notice.title, description: notice.content?.slice(0, 160) } : {};
+  if (!notice) return {};
+  return recordMetadata(`/notices/${encodeURIComponent(id)}`, { title: notice.title, description: htmlToText(notice.content ?? '') });
 }
 
 export default async function NoticeDetailPage({ params }: PageProps<'/notices/[id]'>) {

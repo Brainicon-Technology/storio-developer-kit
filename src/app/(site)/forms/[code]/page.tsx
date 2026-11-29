@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { FormView } from '@/components/views/FormView';
 import { loadForm } from '@/lib/forms';
-import { pageMetadata } from '@/lib/seo';
+import { recordMetadata } from '@/lib/seo';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -14,8 +14,11 @@ export async function generateMetadata({ params }: PageProps<'/forms/[code]'>): 
   const { code } = await params;
   const form = await loadForm(code, await resolveTenant());
   if (!form) return {};
-  const base = await pageMetadata('template-0-starter-form-detail');
-  return { ...base, title: form.title, description: form.description?.slice(0, 160) || base.description };
+  return recordMetadata(
+    `/forms/${encodeURIComponent(code)}`,
+    { title: form.title, description: form.description, image: form.header_image_data?.file_url },
+    'template-0-starter-form-detail',
+  );
 }
 
 export default async function FormPage({ params }: PageProps<'/forms/[code]'>) {

@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { FacilityDetailView } from '@/components/views/FacilityDetailView';
 import { htmlToText } from '@/components/site/RichText';
 import { loadFacility } from '@/lib/collections';
-import { pageMetadata } from '@/lib/seo';
+import { recordMetadata } from '@/lib/seo';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -16,9 +16,11 @@ export async function generateMetadata({ params }: PageProps<'/facilities/[id]'>
   const { id } = await params;
   const facility = await loadFacility(id, await resolveTenant());
   if (!facility) return {};
-  const base = await pageMetadata('template-0-starter-facility-detail');
-  const description = facility.data.summary || htmlToText(facility.data.description ?? '').slice(0, 160);
-  return { ...base, title: facility.data.name, description: description || base.description };
+  return recordMetadata(
+    `/facilities/${encodeURIComponent(id)}`,
+    { title: facility.data.name, description: facility.data.summary || htmlToText(facility.data.description ?? ''), image: facility.data.image },
+    'template-0-starter-facility-detail',
+  );
 }
 
 export default async function FacilityPage({ params }: PageProps<'/facilities/[id]'>) {

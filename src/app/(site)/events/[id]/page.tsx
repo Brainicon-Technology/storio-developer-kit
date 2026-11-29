@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
+import { recordMetadata } from '@/lib/seo';
+
 import { EventDetailView } from '@/components/views/EventDetailView';
 import { htmlToText } from '@/components/site/RichText';
 import { loadEvent } from '@/lib/events';
@@ -11,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<'/events/[id]'>): P
   const { id } = await params;
   const event = await loadEvent(id, await resolveTenant());
   if (!event) return {};
-  return { title: event.title, description: (event.excerpt || htmlToText(event.content)).slice(0, 160) };
+  return recordMetadata(`/events/${encodeURIComponent(id)}`, { title: event.title, description: event.excerpt || htmlToText(event.content) });
 }
 
 export default async function EventDetailPage({ params }: PageProps<'/events/[id]'>) {

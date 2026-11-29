@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
+import { recordMetadata } from '@/lib/seo';
+
 import { BlogDetailView } from '@/components/views/BlogDetailView';
 import { htmlToText } from '@/components/site/RichText';
 import { loadBlog } from '@/lib/blogs';
@@ -11,11 +13,11 @@ export async function generateMetadata({ params }: PageProps<'/blogs/[slug]'>): 
   const { slug } = await params;
   const post = await loadBlog(slug, await resolveTenant());
   if (!post) return {};
-  return {
+  return recordMetadata(`/blogs/${encodeURIComponent(slug)}`, {
     title: post.title,
-    description: (post.summary || htmlToText(post.content)).slice(0, 160),
-    openGraph: post.featured_image_url ? { images: [post.featured_image_url] } : undefined,
-  };
+    description: post.summary || htmlToText(post.content),
+    image: post.featured_image_url,
+  });
 }
 
 export default async function BlogDetailPage({ params }: PageProps<'/blogs/[slug]'>) {

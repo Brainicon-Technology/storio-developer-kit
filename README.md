@@ -6,6 +6,7 @@ It comes ready to use:
 
 - **School data connected** with `@storio/template-sdk`: settings, notices, blogs, staff, events and more.
 - **Editable from the Storio dashboard** with the Storio editor kit (`src/lib/storio-editor/`, no library to install): every static text, image and icon, page SEO, theme colours, the menu and the header/footer texts.
+- **SEO built in, per school**: canonical URLs, share cards, robots.txt, a full sitemap, the school's SEO settings and indexing switch (`src/lib/seo.ts`).
 - **Sample pages for the SDK's methods** (SDK 1.1.0) that already follow every rule: Home, About, Contact, Notices, News, Events, Activities, Staff, Gallery, FAQ, Academics, Results, Calendar, Careers, Board notices, Admission, Online forms, Facilities (a custom collection), Citizen charter, custom pages and the sitemap. Each page starts with a comment listing the SDK methods it uses and what they return. Keep the pages your design needs, delete the rest ([Editor Template Guide](./docs/Storio_Editor_Template_Guide.md#the-sample-pages)).
 
 > Looking for the old starter kit (without the editor)? `npx degit Brainicon-Technology/storio-developer-kit#v1-legacy my-template`
@@ -33,7 +34,7 @@ npm run dev            # http://localhost:3000
 Then:
 
 1. Read the **[Editor Template Guide](./docs/Storio_Editor_Template_Guide.md)**: how pages are built so schools can edit them.
-2. Build your design, using the sample pages as the pattern.
+2. Build your own design: replace the sample pages' markup and styles freely, keeping the few editor hooks ([Bring your own design](./docs/Storio_Editor_Template_Guide.md#bring-your-own-design)).
 3. Set `name`, `features`, `customization` and `navigation` in `public/storio.template.json` ([Manifest Guide](./docs/Storio_Template_Manifest_Guide.md)).
 4. Check and publish (see [Publish](#publish)).
 

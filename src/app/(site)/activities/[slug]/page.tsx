@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 
 import { ActivityDetailView } from '@/components/views/ActivityDetailView';
 import { htmlToText } from '@/components/site/RichText';
-import { activitySummary, loadActivity } from '@/lib/activities';
-import { pageMetadata } from '@/lib/seo';
+import { activityImage, activitySummary, loadActivity } from '@/lib/activities';
+import { recordMetadata } from '@/lib/seo';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -16,8 +16,11 @@ export async function generateMetadata({ params }: PageProps<'/activities/[slug]
   const { slug } = await params;
   const activity = await loadActivity(slug, await resolveTenant());
   if (!activity) return {};
-  const base = await pageMetadata('template-0-starter-activity-detail');
-  return { ...base, title: activity.title, description: (activitySummary(activity) || htmlToText(activity.content)).slice(0, 160) || base.description };
+  return recordMetadata(
+    `/activities/${encodeURIComponent(slug)}`,
+    { title: activity.title, description: activitySummary(activity) || htmlToText(activity.content), image: activityImage(activity) },
+    'template-0-starter-activity-detail',
+  );
 }
 
 export default async function ActivityDetailPage({ params }: PageProps<'/activities/[slug]'>) {
