@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 
 import { ActivityDetailView } from '@/components/views/ActivityDetailView';
 import { htmlToText } from '@/components/site/RichText';
-import { activityImage, activitySummary, loadActivity } from '@/lib/activities';
+import { activityDate, activityImage, activityPath, activitySummary, loadActivity } from '@/lib/activities';
 import { recordMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/site/JsonLd';
+import { articleSchema, recordSchemas } from '@/lib/schema';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -27,5 +29,20 @@ export default async function ActivityDetailPage({ params }: PageProps<'/activit
   const { slug } = await params;
   const activity = await loadActivity(slug, await resolveTenant());
   if (!activity) notFound(); // a real 404 (src/app/(site)/not-found.tsx)
-  return <ActivityDetailView activity={activity} />;
+  const path = activityPath(activity);
+  const schemas = await recordSchemas({ path, title: activity.title }, { path: '/activities', pageKey: 'template-0-starter-activities' }, (base) =>
+    articleSchema(base, path, {
+      title: activity.title,
+      html: activity.content,
+      summary: activitySummary(activity),
+      image: activityImage(activity),
+      published: activityDate(activity),
+    }),
+  );
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <ActivityDetailView activity={activity} />
+    </>
+  );
 }

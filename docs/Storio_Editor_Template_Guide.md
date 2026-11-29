@@ -338,8 +338,12 @@ The template runs on many schools' domains, so SEO is built from each request, n
 | Google Search Console verification | `google_site_verification` |
 | `/robots.txt` (`src/app/robots.ts`) | allows all except preview routes, points to the sitemap; disallows all when indexing is off and in Standalone Preview |
 | `/sitemap.xml` (`src/app/sitemap.ts`) | every editor page, every record page and the school's custom pages |
+| Structured data (JSON-LD, `src/lib/schema.ts`, rendered by `<JsonLd>`) | every page: `School` (name, logo, contacts, social links) and `WebSite`; blogs `BlogPosting`, notices `NewsArticle`, activities `Article`, events `Event`, jobs `JobPosting` (Google Jobs), the FAQ `FAQPage`; record pages also `BreadcrumbList` |
+| Analytics (`src/components/site/Analytics.tsx`) | the school's `google_analytics_id` (GA4), `google_tag_manager_id` and `meta_pixel_id`; only on a real school, never in Standalone Preview or the editor preview; ids that don't match their format are ignored |
 
-These settings fields come from the live API but are not in SDK 1.1.0's `StorioSettingsResponse` yet: `schoolSeo()` reads and checks them. A new page needs only `pageMetadata('<key>')` (or `recordMetadata` for a record page) and, if it's public, an entry in the sitemap.
+These settings fields come from the live API but are not in SDK 1.1.0's `StorioSettingsResponse` yet: `schoolSeo()` reads and checks them. A new page needs only `pageMetadata('<key>')` (or `recordMetadata` for a record page) and, if it's public, an entry in the sitemap. A record page also renders its structured data: `<JsonLd data={await recordSchemas(...)} />` (see `src/app/(site)/blogs/[slug]/page.tsx`).
+
+`npm run seo:check` (part of `storio:check` and the build) fails when a page has no metadata helper, a record page has no own canonical, a domain is hardcoded, or robots.txt / sitemap.xml are missing, and notes record pages without structured data or missing from the sitemap. After publishing, test a page with Google's Rich Results Test.
 
 ---
 

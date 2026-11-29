@@ -110,6 +110,8 @@ Copy `src/app/(site)/staff/page.tsx`:
   share card). Types C and D return `recordMetadata('/<list>/<slug>', { title, description, image })`.
 - A public page goes in `src/app/sitemap.ts` (editor routes are added automatically; add record pages).
 - Never hardcode a domain: use `siteUrl()` from `src/lib/seo.ts`.
+- A record page renders its structured data: `<JsonLd data={await recordSchemas(...)} />` with the
+  matching builder from `src/lib/schema.ts` (article, event, job posting). Copy `blogs/[slug]/page.tsx`.
 - Load school data with loaders (`await resolveTenant()`, then `Promise.all`), pass it as props.
 - Detail pages call `notFound()` when the record is missing.
 
@@ -136,7 +138,7 @@ Reuse the existing loader if there is one (search `src/lib` for the SDK method).
 ## 7. Verify (required, do not finish before this passes)
 
 ```bash
-npm run storio:check   # editor:check + pages:check + typecheck + lint
+npm run storio:check   # editor:check + pages:check + seo:check + typecheck + lint
 ```
 
 Fix every error and re-run until it is clean. `pages:check` notes ("no pencil on the page") are

@@ -6,7 +6,7 @@ It comes ready to use:
 
 - **School data connected** with `@storio/template-sdk`: settings, notices, blogs, staff, events and more.
 - **Editable from the Storio dashboard** with the Storio editor kit (`src/lib/storio-editor/`, no library to install): every static text, image and icon, page SEO, theme colours, the menu and the header/footer texts.
-- **SEO built in, per school**: canonical URLs, share cards, robots.txt, a full sitemap, the school's SEO settings and indexing switch (`src/lib/seo.ts`).
+- **SEO built in, per school**: canonical URLs, share cards, structured data (School, articles, events, jobs, FAQ), robots.txt, a full sitemap, analytics, the school's SEO settings and indexing switch (`src/lib/seo.ts`, `src/lib/schema.ts`).
 - **Sample pages for the SDK's methods** (SDK 1.1.0) that already follow every rule: Home, About, Contact, Notices, News, Events, Activities, Staff, Gallery, FAQ, Academics, Results, Calendar, Careers, Board notices, Admission, Online forms, Facilities (a custom collection), Citizen charter, custom pages and the sitemap. Each page starts with a comment listing the SDK methods it uses and what they return. Keep the pages your design needs, delete the rest ([Editor Template Guide](./docs/Storio_Editor_Template_Guide.md#the-sample-pages)).
 
 > Looking for the old starter kit (without the editor)? `npx degit Brainicon-Technology/storio-developer-kit#v1-legacy my-template`
@@ -85,7 +85,8 @@ The visual editor itself runs in the Storio dashboard, where your template shows
 | `npm run editor:sync` | Copy `src/content/*.json` into the manifest and regenerate the icon list |
 | `npm run editor:check` | Check the manifest, content and icons without changing anything |
 | `npm run pages:check` | Check the code: every section, field and path editable, no static text in the markup, routes and SEO |
-| `npm run storio:check` | All checks: `editor:check`, `pages:check`, typecheck, lint |
+| `npm run seo:check` | Check SEO: metadata on every page, canonical URLs on record pages, no hardcoded domain, robots.txt and sitemap |
+| `npm run storio:check` | All checks: `editor:check`, `pages:check`, `seo:check`, typecheck, lint |
 | `npm run check:links` | With the site running: follow every internal link and list the broken ones (`-- <url>` for another address) |
 
 ---

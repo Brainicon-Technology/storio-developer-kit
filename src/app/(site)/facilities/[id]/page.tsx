@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 
 import { FacilityDetailView } from '@/components/views/FacilityDetailView';
 import { htmlToText } from '@/components/site/RichText';
-import { loadFacility } from '@/lib/collections';
+import { facilityPath, loadFacility } from '@/lib/collections';
 import { recordMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/site/JsonLd';
+import { recordSchemas } from '@/lib/schema';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -27,5 +29,11 @@ export default async function FacilityPage({ params }: PageProps<'/facilities/[i
   const { id } = await params;
   const facility = await loadFacility(id, await resolveTenant());
   if (!facility) notFound(); // unknown, unpublished or not a facility: a real 404
-  return <FacilityDetailView facility={facility} />;
+  const schemas = await recordSchemas({ path: facilityPath(facility), title: facility.data.name }, { path: '/facilities', pageKey: 'template-0-starter-facilities' });
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <FacilityDetailView facility={facility} />
+    </>
+  );
 }

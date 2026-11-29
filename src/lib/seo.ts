@@ -96,14 +96,33 @@ export function faviconUrl(settings: StorioSettingsResponse | null): string {
 const DEFAULT_FAVICON = '/favicon.ico';
 
 /**
- * Google Search Console verification code. getLayout's settings leave it out, so it comes from
- * storio.getSettings() (one cached request), and only for a real school.
+ * The full settings, for the few fields getLayout's settings leave out (google_site_verification,
+ * meta_pixel_id). One cached storio.getSettings() request, only for a real school.
  */
-const googleVerification = cache(async function googleVerification(): Promise<string | undefined> {
+const fullSettings = cache(async function fullSettings(): Promise<Record<string, unknown> | null> {
   const ctx = await resolveTenant();
-  if (ctx.isStandalone) return undefined;
-  return schoolSeo(await safely(storio.getSettings(ctx.tenantHost))).googleVerification;
+  if (ctx.isStandalone) return null;
+  const settings = await safely(storio.getSettings(ctx.tenantHost));
+  return settings ? { ...settings } : null;
 });
+
+const googleVerification = async () => text((await fullSettings())?.google_site_verification);
+
+/**
+ * The school's analytics ids (rendered by <Analytics>, src/components/site/Analytics.tsx).
+ * None in Standalone Preview, so demo browsing is never tracked.
+ */
+export async function analyticsIds(): Promise<{ ga?: string; gtm?: string; pixel?: string }> {
+  const ctx = await resolveTenant();
+  if (ctx.isStandalone) return {};
+  const { settings } = await loadLayout(ctx);
+  const full = await fullSettings();
+  return {
+    ga: text(settings?.google_analytics_id) ?? text(full?.google_analytics_id),
+    gtm: text(settings?.google_tag_manager_id) ?? text(full?.google_tag_manager_id),
+    pixel: text(full?.meta_pixel_id),
+  };
+}
 
 /** Root layout metadata: "<page> | <school name>", defaults, share card, indexing, verification. */
 export async function siteMetadata(fallbackTitle: string): Promise<Metadata> {
@@ -129,6 +148,12 @@ export async function siteMetadata(fallbackTitle: string): Promise<Metadata> {
 /** Route of an editor page ("/about"), from the manifest. */
 function routeOf(pageKey: string): string | undefined {
   return manifest.editorPages.find((page) => page.key === pageKey)?.route;
+}
+
+/** A page's SEO title (its editable "seo" section), for breadcrumbs. */
+export async function pageTitle(pageKey: string): Promise<string | undefined> {
+  const title = (await editorSeo(pageKey)).title;
+  return typeof title === 'string' && title ? title : undefined;
 }
 
 /** The page's "seo" section as metadata (title, description, keywords, share image). */

@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { FormView } from '@/components/views/FormView';
 import { loadForm } from '@/lib/forms';
 import { recordMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/site/JsonLd';
+import { recordSchemas } from '@/lib/schema';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
@@ -25,5 +27,11 @@ export default async function FormPage({ params }: PageProps<'/forms/[code]'>) {
   const { code } = await params;
   const form = await loadForm(code, await resolveTenant());
   if (!form) notFound(); // closed or unknown form: a real 404
-  return <FormView form={form} />;
+  const schemas = await recordSchemas({ path: `/forms/${encodeURIComponent(code)}`, title: form.title }, { path: '/forms', pageKey: 'template-0-starter-forms' });
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <FormView form={form} />
+    </>
+  );
 }
