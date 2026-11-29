@@ -39,3 +39,9 @@ Thumbs.db
 .idea/
 *.log
 *.tmp
+
+# 7. Claude Code agent files (skills, hooks): not part of the template
+.claude/
+
+# 8. SEO audit reports
+seo-reports/

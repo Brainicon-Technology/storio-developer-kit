@@ -1,0 +1,19 @@
+{
+  "intro": {
+    "title": "Activities",
+    "text": "Sports, clubs and everything beyond the classroom.",
+    "readMoreText": "Learn more",
+    "emptyText": "No activities listed yet.",
+    "allText": "All"
+  },
+  "seo": {
+    "title": "Activities",
+    "description": "Sports, clubs and co-curricular activities at our school.",
+    "keywords": [
+      "activities",
+      "clubs",
+      "sports"
+    ],
+    "ogImage": ""
+  }
+}

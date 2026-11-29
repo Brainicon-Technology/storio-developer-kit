@@ -1,0 +1,21 @@
+{
+  "intro": {
+    "title": "Careers",
+    "text": "Join our team of teachers and staff.",
+    "locationLabel": "Location",
+    "vacancyLabel": "Vacancies",
+    "deadlineLabel": "Apply by",
+    "detailsText": "View job",
+    "emptyText": "There are no open positions right now."
+  },
+  "seo": {
+    "title": "Careers",
+    "description": "Job openings at our school.",
+    "keywords": [
+      "careers",
+      "jobs",
+      "teaching jobs"
+    ],
+    "ogImage": ""
+  }
+}

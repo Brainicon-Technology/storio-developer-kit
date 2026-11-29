@@ -1,0 +1,15 @@
+{
+  "intro": {
+    "title": "Facilities",
+    "text": "Classrooms, labs and spaces where our students learn and play.",
+    "capacityLabel": "Capacity",
+    "readMoreText": "View facility",
+    "emptyText": "No facilities listed yet."
+  },
+  "seo": {
+    "title": "Facilities",
+    "description": "The library, labs, playground and other facilities of our school.",
+    "keywords": ["facilities", "campus", "library", "laboratory"],
+    "ogImage": ""
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "hero": {
+    "badge": "Admissions open for 2026-2027",
+    "title": "Welcome to our school",
+    "subtitle": "A caring school where every student learns, grows and leads.",
+    "primaryText": "Apply Now",
+    "primaryHref": "/admission",
+    "secondaryText": "Read notices",
+    "secondaryHref": "/notices",
+    "heroImage": "/images/hero.svg"
+  },
+  "slides": {
+    "title": "Highlights",
+    "previousLabel": "Previous slide",
+    "nextLabel": "Next slide"
+  },
+  "features": {
+    "title": "Why families choose us",
+    "items": [
+      { "id": "f1", "icon": "GraduationCap", "title": "Strong academics", "text": "A modern curriculum taught by experienced teachers." },
+      { "id": "f2", "icon": "Users", "title": "Small classes", "text": "Every student gets attention and support." },
+      { "id": "f3", "icon": "Trophy", "title": "Sports and clubs", "text": "Activities that build confidence and teamwork." }
+    ]
+  },
+  "notices": {
+    "title": "Latest notices",
+    "linkText": "View all notices",
+    "emptyText": "No public notices available."
+  },
+  "testimonials": {
+    "title": "What families say",
+    "text": "Parents, students and alumni on life at our school."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "linkText": "All questions"
+  },
+  "links": {
+    "title": "Important links"
+  },
+  "seo": {
+    "title": "Home",
+    "description": "A school with strong academics, small classes and a caring community.",
+    "keywords": ["school", "admissions", "education"],
+    "ogImage": ""
+  }
+}

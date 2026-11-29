@@ -1,0 +1,19 @@
+{
+  "intro": {
+    "title": "Events",
+    "text": "What is coming up on campus.",
+    "featuredLabel": "Featured",
+    "detailsText": "Event details",
+    "emptyText": "No upcoming events.",
+    "allText": "All"
+  },
+  "seo": {
+    "title": "Events",
+    "description": "Upcoming events at our school.",
+    "keywords": [
+      "events",
+      "calendar"
+    ],
+    "ogImage": ""
+  }
+}

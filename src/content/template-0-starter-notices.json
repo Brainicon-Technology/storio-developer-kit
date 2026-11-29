@@ -1,0 +1,22 @@
+{
+  "intro": {
+    "title": "Notice board",
+    "text": "Official announcements from the school office.",
+    "urgentLabel": "Urgent",
+    "readMoreText": "Read more",
+    "emptyText": "No public notices available.",
+    "searchLabel": "Search notices",
+    "searchPlaceholder": "Search by title or text",
+    "searchButton": "Search",
+    "noResultsText": "No notices match your search."
+  },
+  "seo": {
+    "title": "Notices",
+    "description": "Latest notices and announcements from our school.",
+    "keywords": [
+      "notices",
+      "announcements"
+    ],
+    "ogImage": ""
+  }
+}

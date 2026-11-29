@@ -1,0 +1,60 @@
+{
+  "intro": {
+    "title": "About our school",
+    "text": "Founded in 1998, our school has helped thousands of students reach their goals.",
+    "image": "/images/about.svg"
+  },
+  "profile": {
+    "title": "At a glance",
+    "missionLabel": "Our mission",
+    "visionLabel": "Our vision",
+    "studentsLabel": "Students",
+    "teachersLabel": "Teachers",
+    "eiinLabel": "EIIN",
+    "boardLabel": "Education board",
+    "typeLabel": "School type",
+    "shiftLabel": "Shifts"
+  },
+  "highlights": {
+    "title": "Why families choose us"
+  },
+  "values": {
+    "title": "Our values",
+    "items": [
+      {
+        "id": "v1",
+        "icon": "Heart",
+        "title": "Care",
+        "text": "We know every student by name."
+      },
+      {
+        "id": "v2",
+        "icon": "Lightbulb",
+        "title": "Curiosity",
+        "text": "We teach students to ask good questions."
+      },
+      {
+        "id": "v3",
+        "icon": "ShieldCheck",
+        "title": "Integrity",
+        "text": "We do the right thing, even when no one is watching."
+      }
+    ]
+  },
+  "leadership": {
+    "title": "Messages from our leaders"
+  },
+  "team": {
+    "title": "Governing body",
+    "otherGroup": "Members"
+  },
+  "seo": {
+    "title": "About",
+    "description": "Learn about the history and values of our school.",
+    "keywords": [
+      "about",
+      "school history"
+    ],
+    "ogImage": ""
+  }
+}

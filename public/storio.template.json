@@ -1,33 +1,1343 @@
 {
-  "id": "CHANGE_ME_TO_YOUR_TEMPLATE_ID",
-  "name": "CHANGE_ME_TO_YOUR_TEMPLATE_NAME",
+  "id": "template-0-starter",
+  "editor": "storio-elements",
+  "name": "Storio Starter",
   "version": "1.0.0",
   "customization": {
-      "colors": [
-          {
-              "id": "primaryColor",
-              "label": "Primary Color",
-              "type": "color",
-              "default": "#000000"
-          }
-      ]
+    "colors": [
+      {
+        "id": "primaryColor",
+        "label": "Primary Color",
+        "type": "color",
+        "default": "#0e704b"
+      },
+      {
+        "id": "accentColor",
+        "label": "Accent Color",
+        "type": "color",
+        "default": "#d97706"
+      },
+      {
+        "id": "textColor",
+        "label": "Text Color",
+        "type": "color",
+        "default": "#1f2937"
+      },
+      {
+        "id": "backgroundColor",
+        "label": "Background Color",
+        "type": "color",
+        "default": "#ffffff"
+      },
+      {
+        "id": "surfaceColor",
+        "label": "Surface Color",
+        "type": "color",
+        "default": "#f8fafc"
+      }
+    ],
+    "content": [
+      {
+        "id": "header_cta_text",
+        "label": "Header button text",
+        "type": "text",
+        "default": "Apply Now"
+      },
+      {
+        "id": "footer_tagline",
+        "label": "Footer tagline",
+        "type": "text",
+        "default": "Empowering future leaders through excellence."
+      },
+      {
+        "id": "footer_links_title",
+        "label": "Footer quick links title",
+        "type": "text",
+        "default": "Quick links"
+      },
+      {
+        "id": "footer_rights",
+        "label": "Copyright text",
+        "type": "text",
+        "default": "All rights reserved."
+      },
+      {
+        "id": "promotion_dismiss_label",
+        "label": "Promotion bar close button (screen readers)",
+        "type": "text",
+        "default": "Dismiss"
+      },
+      {
+        "id": "not_found_title",
+        "label": "404 page title",
+        "type": "text",
+        "default": "Page not found"
+      },
+      {
+        "id": "not_found_text",
+        "label": "404 page text",
+        "type": "text",
+        "default": "The page you are looking for does not exist or has moved."
+      },
+      {
+        "id": "not_found_link",
+        "label": "404 page button",
+        "type": "text",
+        "default": "Back to home"
+      }
+    ]
   },
   "features": [
-      "blogs",
-      "gallery"
+    "notice",
+    "contact",
+    "socialLink",
+    "heroSlide",
+    "promotions",
+    "testimonial",
+    "important_links",
+    "institution_profile",
+    "leadership_message",
+    "team",
+    "staff",
+    "blogs",
+    "events",
+    "activity",
+    "gallery",
+    "reels",
+    "faq",
+    "academics",
+    "exam_results",
+    "calendar_events",
+    "careers",
+    "custom_pages",
+    "admission",
+    "compliance",
+    "mediaFile",
+    "generalSettings",
+    "accounts",
+    "auth",
+    "template_customization"
   ],
   "navigation": [
-      {
-          "id": "navbarLinks",
-          "label": "Navigation Links",
-          "type": "links",
-          "default": [
-              {
-                  "id": "1",
-                  "name": "Home",
-                  "href": "/"
-              }
+    {
+      "id": "navbarLinks",
+      "label": "Navigation Links",
+      "type": "links",
+      "default": [
+        {
+          "id": "1",
+          "name": "Home",
+          "href": "/"
+        },
+        {
+          "id": "2",
+          "name": "About",
+          "href": "/about",
+          "subLinks": [
+            {
+              "id": "2-1",
+              "name": "About us",
+              "href": "/about"
+            },
+            {
+              "id": "2-2",
+              "name": "Teachers and staff",
+              "href": "/staff"
+            },
+            {
+              "id": "2-4",
+              "name": "Careers",
+              "href": "/careers"
+            },
+            {
+              "id": "2-5",
+              "name": "Citizen charter",
+              "href": "/citizen-charter"
+            }
           ]
+        },
+        {
+          "id": "7",
+          "name": "Academics",
+          "href": "/academics",
+          "subLinks": [
+            {
+              "id": "7-1",
+              "name": "Programmes and routines",
+              "href": "/academics"
+            },
+            {
+              "id": "7-2",
+              "name": "Exam results",
+              "href": "/results"
+            },
+            {
+              "id": "7-3",
+              "name": "Academic calendar",
+              "href": "/calendar"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "name": "News",
+          "href": "/notices",
+          "subLinks": [
+            {
+              "id": "3-1",
+              "name": "Notices",
+              "href": "/notices"
+            },
+            {
+              "id": "3-2",
+              "name": "News and stories",
+              "href": "/blogs"
+            },
+            {
+              "id": "3-3",
+              "name": "Events",
+              "href": "/events"
+            },
+            {
+              "id": "3-4",
+              "name": "Board notices",
+              "href": "/board-notices"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "name": "Campus life",
+          "href": "/activities",
+          "subLinks": [
+            {
+              "id": "4-1",
+              "name": "Activities",
+              "href": "/activities"
+            },
+            {
+              "id": "4-2",
+              "name": "Gallery",
+              "href": "/gallery"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "name": "FAQ",
+          "href": "/faq"
+        },
+        {
+          "id": "8",
+          "name": "Admission",
+          "href": "/admission"
+        },
+        {
+          "id": "6",
+          "name": "Contact",
+          "href": "/contact"
+        }
+      ]
+    }
+  ],
+  "editorPages": [
+    {
+      "key": "template-0-starter-home",
+      "title": "Home",
+      "route": "/",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero"
+        },
+        {
+          "key": "slides",
+          "label": "Highlights"
+        },
+        {
+          "key": "features",
+          "label": "Features"
+        },
+        {
+          "key": "notices",
+          "label": "Latest notices"
+        },
+        {
+          "key": "testimonials",
+          "label": "Testimonials"
+        },
+        {
+          "key": "faq",
+          "label": "FAQ"
+        },
+        {
+          "key": "links",
+          "label": "Important links"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "hero": {
+          "badge": "Admissions open for 2026-2027",
+          "title": "Welcome to our school",
+          "subtitle": "A caring school where every student learns, grows and leads.",
+          "primaryText": "Apply Now",
+          "primaryHref": "/admission",
+          "secondaryText": "Read notices",
+          "secondaryHref": "/notices",
+          "heroImage": "/images/hero.svg"
+        },
+        "slides": {
+          "title": "Highlights",
+          "previousLabel": "Previous slide",
+          "nextLabel": "Next slide"
+        },
+        "features": {
+          "title": "Why families choose us",
+          "items": [
+            {
+              "id": "f1",
+              "icon": "GraduationCap",
+              "title": "Strong academics",
+              "text": "A modern curriculum taught by experienced teachers."
+            },
+            {
+              "id": "f2",
+              "icon": "Users",
+              "title": "Small classes",
+              "text": "Every student gets attention and support."
+            },
+            {
+              "id": "f3",
+              "icon": "Trophy",
+              "title": "Sports and clubs",
+              "text": "Activities that build confidence and teamwork."
+            }
+          ]
+        },
+        "notices": {
+          "title": "Latest notices",
+          "linkText": "View all notices",
+          "emptyText": "No public notices available."
+        },
+        "testimonials": {
+          "title": "What families say",
+          "text": "Parents, students and alumni on life at our school."
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "linkText": "All questions"
+        },
+        "links": {
+          "title": "Important links"
+        },
+        "seo": {
+          "title": "Home",
+          "description": "A school with strong academics, small classes and a caring community.",
+          "keywords": [
+            "school",
+            "admissions",
+            "education"
+          ],
+          "ogImage": ""
+        }
       }
+    },
+    {
+      "key": "template-0-starter-about",
+      "title": "About",
+      "route": "/about",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "profile",
+          "label": "At a glance"
+        },
+        {
+          "key": "highlights",
+          "label": "Highlights"
+        },
+        {
+          "key": "values",
+          "label": "Values"
+        },
+        {
+          "key": "leadership",
+          "label": "Leadership messages"
+        },
+        {
+          "key": "team",
+          "label": "Team"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "About our school",
+          "text": "Founded in 1998, our school has helped thousands of students reach their goals.",
+          "image": "/images/about.svg"
+        },
+        "profile": {
+          "title": "At a glance",
+          "missionLabel": "Our mission",
+          "visionLabel": "Our vision",
+          "studentsLabel": "Students",
+          "teachersLabel": "Teachers",
+          "eiinLabel": "EIIN",
+          "boardLabel": "Education board",
+          "typeLabel": "School type",
+          "shiftLabel": "Shifts"
+        },
+        "highlights": {
+          "title": "Why families choose us"
+        },
+        "values": {
+          "title": "Our values",
+          "items": [
+            {
+              "id": "v1",
+              "icon": "Heart",
+              "title": "Care",
+              "text": "We know every student by name."
+            },
+            {
+              "id": "v2",
+              "icon": "Lightbulb",
+              "title": "Curiosity",
+              "text": "We teach students to ask good questions."
+            },
+            {
+              "id": "v3",
+              "icon": "ShieldCheck",
+              "title": "Integrity",
+              "text": "We do the right thing, even when no one is watching."
+            }
+          ]
+        },
+        "leadership": {
+          "title": "Messages from our leaders"
+        },
+        "team": {
+          "title": "Governing body",
+          "otherGroup": "Members"
+        },
+        "seo": {
+          "title": "About",
+          "description": "Learn about the history and values of our school.",
+          "keywords": [
+            "about",
+            "school history"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-forms",
+      "title": "Online forms",
+      "route": "/forms",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Online forms",
+          "text": "Applications, registrations and requests you can send us online.",
+          "openText": "Open the form",
+          "emptyText": "There are no open forms right now."
+        },
+        "seo": {
+          "title": "Online forms",
+          "description": "Applications and requests you can send to the school online.",
+          "keywords": [
+            "forms",
+            "online application",
+            "registration"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-form-detail",
+      "title": "Form detail",
+      "route": "/forms/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Form page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all forms",
+          "requiredText": "Required",
+          "submitText": "Send",
+          "sendingText": "Sending...",
+          "successText": "Thank you. We have received your answers.",
+          "errorText": "Something went wrong. Please check the form and try again.",
+          "missingText": "Please fill in every required field.",
+          "selectPlaceholder": "Choose..."
+        },
+        "seo": {
+          "title": "Online form",
+          "description": "An online form of our school.",
+          "keywords": [
+            "forms"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-facilities",
+      "title": "Facilities",
+      "route": "/facilities",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Facilities"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Facilities",
+          "text": "Classrooms, labs and spaces where our students learn and play.",
+          "capacityLabel": "Capacity",
+          "readMoreText": "View facility",
+          "emptyText": "No facilities listed yet."
+        },
+        "seo": {
+          "title": "Facilities",
+          "description": "The library, labs, playground and other facilities of our school.",
+          "keywords": [
+            "facilities",
+            "campus",
+            "library",
+            "laboratory"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-facility-detail",
+      "title": "Facility detail",
+      "route": "/facilities/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Facility page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all facilities"
+        },
+        "seo": {
+          "title": "Facility",
+          "description": "A facility of our school.",
+          "keywords": [
+            "facilities",
+            "campus"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-contact",
+      "title": "Contact",
+      "route": "/contact",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "form",
+          "label": "Form"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Contact us",
+          "text": "Questions about admissions or school life? Send us a message and we will reply within two working days."
+        },
+        "form": {
+          "nameLabel": "Your name",
+          "emailLabel": "Email",
+          "messageLabel": "Message",
+          "submitLabel": "Send message",
+          "successText": "Thank you! Your message has been sent.",
+          "errorText": "Sorry, the message could not be sent. Please try again."
+        },
+        "seo": {
+          "title": "Contact",
+          "description": "Contact the school by phone, email or the contact form.",
+          "keywords": [
+            "contact"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-notices",
+      "title": "Notices",
+      "route": "/notices",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Notice board"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Notice board",
+          "text": "Official announcements from the school office.",
+          "urgentLabel": "Urgent",
+          "readMoreText": "Read more",
+          "emptyText": "No public notices available.",
+          "searchLabel": "Search notices",
+          "searchPlaceholder": "Search by title or text",
+          "searchButton": "Search",
+          "noResultsText": "No notices match your search."
+        },
+        "seo": {
+          "title": "Notices",
+          "description": "Latest notices and announcements from our school.",
+          "keywords": [
+            "notices",
+            "announcements"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-notice-detail",
+      "title": "Notice",
+      "route": "/notices/[id]",
+      "collection": "notice",
+      "parent": "template-0-starter-notices",
+      "sections": [
+        {
+          "key": "labels",
+          "label": "Labels"
+        }
+      ],
+      "defaults": {
+        "labels": {
+          "backText": "Back to all notices",
+          "publishedLabel": "Published",
+          "attachmentText": "Download attachment"
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-blogs",
+      "title": "News",
+      "route": "/blogs",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "News"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "News and stories",
+          "text": "Stories from our classrooms, clubs and community.",
+          "readMoreText": "Read the story",
+          "emptyText": "No stories published yet.",
+          "allText": "All"
+        },
+        "seo": {
+          "title": "News",
+          "description": "News and stories from our school.",
+          "keywords": [
+            "news",
+            "blog"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-blog-detail",
+      "title": "News story",
+      "route": "/blogs/[slug]",
+      "collection": "blog",
+      "parent": "template-0-starter-blogs",
+      "sections": [
+        {
+          "key": "labels",
+          "label": "Labels"
+        }
+      ],
+      "defaults": {
+        "labels": {
+          "backText": "Back to all stories",
+          "publishedLabel": "Published"
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-events",
+      "title": "Events",
+      "route": "/events",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Events"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Events",
+          "text": "What is coming up on campus.",
+          "featuredLabel": "Featured",
+          "detailsText": "Event details",
+          "emptyText": "No upcoming events.",
+          "allText": "All"
+        },
+        "seo": {
+          "title": "Events",
+          "description": "Upcoming events at our school.",
+          "keywords": [
+            "events",
+            "calendar"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-event-detail",
+      "title": "Event",
+      "route": "/events/[id]",
+      "collection": "event",
+      "parent": "template-0-starter-events",
+      "sections": [
+        {
+          "key": "labels",
+          "label": "Labels"
+        }
+      ],
+      "defaults": {
+        "labels": {
+          "backText": "Back to all events",
+          "dateLabel": "When",
+          "locationLabel": "Where"
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-activities",
+      "title": "Activities",
+      "route": "/activities",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Activities"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Activities",
+          "text": "Sports, clubs and everything beyond the classroom.",
+          "readMoreText": "Learn more",
+          "emptyText": "No activities listed yet.",
+          "allText": "All"
+        },
+        "seo": {
+          "title": "Activities",
+          "description": "Sports, clubs and co-curricular activities at our school.",
+          "keywords": [
+            "activities",
+            "clubs",
+            "sports"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-activity-detail",
+      "title": "Activity detail",
+      "route": "/activities/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Activity page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all activities"
+        },
+        "seo": {
+          "title": "Activity",
+          "description": "Clubs, sports and activities at our school.",
+          "keywords": [
+            "activities",
+            "clubs"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-staff",
+      "title": "Staff",
+      "route": "/staff",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Staff"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Our teachers and staff",
+          "text": "The people who make our school what it is.",
+          "otherDepartment": "Staff",
+          "emptyText": "The staff list is not available yet."
+        },
+        "seo": {
+          "title": "Staff",
+          "description": "Meet the teachers and staff of our school.",
+          "keywords": [
+            "teachers",
+            "staff"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-gallery",
+      "title": "Gallery",
+      "route": "/gallery",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Gallery"
+        },
+        {
+          "key": "albums",
+          "label": "Albums"
+        },
+        {
+          "key": "videos",
+          "label": "Videos"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Gallery",
+          "text": "Moments from school life.",
+          "emptyText": "No photos yet.",
+          "closeLabel": "Close"
+        },
+        "albums": {
+          "title": "Albums",
+          "photosLabel": "photos"
+        },
+        "videos": {
+          "title": "Videos",
+          "watchText": "Watch"
+        },
+        "seo": {
+          "title": "Gallery",
+          "description": "Photos and videos from our school.",
+          "keywords": [
+            "gallery",
+            "photos",
+            "videos"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-faq",
+      "title": "FAQ",
+      "route": "/faq",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "FAQ"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Frequently asked questions",
+          "text": "Can not find your answer? Contact the school office.",
+          "contactText": "Contact us",
+          "emptyText": "No questions published yet."
+        },
+        "seo": {
+          "title": "FAQ",
+          "description": "Answers to common questions about our school.",
+          "keywords": [
+            "faq",
+            "questions"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-academics",
+      "title": "Academics",
+      "route": "/academics",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "programs",
+          "label": "Programmes"
+        },
+        {
+          "key": "routines",
+          "label": "Class routines"
+        },
+        {
+          "key": "syllabuses",
+          "label": "Syllabuses"
+        },
+        {
+          "key": "stats",
+          "label": "Student numbers"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Academics",
+          "text": "Our programmes, class routines, syllabuses and student numbers."
+        },
+        "programs": {
+          "title": "Programmes"
+        },
+        "routines": {
+          "title": "Class routines",
+          "sectionLabel": "Section",
+          "periodLabel": "Period",
+          "downloadText": "Download routine",
+          "emptyText": "Class routines are not published yet."
+        },
+        "syllabuses": {
+          "title": "Syllabuses",
+          "downloadText": "Download",
+          "emptyText": "Syllabuses are not published yet."
+        },
+        "stats": {
+          "title": "Student numbers",
+          "totalLabel": "Students",
+          "maleLabel": "Boys",
+          "femaleLabel": "Girls",
+          "sectionsLabel": "Sections",
+          "classLabel": "Class"
+        },
+        "seo": {
+          "title": "Academics",
+          "description": "Programmes, class routines and syllabuses at our school.",
+          "keywords": [
+            "academics",
+            "class routine",
+            "syllabus"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-results",
+      "title": "Results",
+      "route": "/results",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Results"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Exam results",
+          "text": "Results of public and internal exams.",
+          "examLabel": "Exam",
+          "classLabel": "Class",
+          "yearLabel": "Year",
+          "examineesLabel": "Examinees",
+          "passedLabel": "Passed",
+          "failedLabel": "Failed",
+          "passRateLabel": "Pass rate",
+          "downloadText": "Result sheet",
+          "emptyText": "No results published yet."
+        },
+        "seo": {
+          "title": "Results",
+          "description": "Exam results of our school.",
+          "keywords": [
+            "results",
+            "exam"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-calendar",
+      "title": "Calendar",
+      "route": "/calendar",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Calendar"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Academic calendar",
+          "text": "Term dates, exams and holidays for the school year.",
+          "allDayLabel": "All day",
+          "emptyText": "The calendar is not published yet.",
+          "weekendLabel": "Weekly holidays:"
+        },
+        "seo": {
+          "title": "Calendar",
+          "description": "Academic calendar of our school: term dates, exams and holidays.",
+          "keywords": [
+            "calendar",
+            "holidays",
+            "exams"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-careers",
+      "title": "Careers",
+      "route": "/careers",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Careers"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Careers",
+          "text": "Join our team of teachers and staff.",
+          "locationLabel": "Location",
+          "vacancyLabel": "Vacancies",
+          "deadlineLabel": "Apply by",
+          "detailsText": "View job",
+          "emptyText": "There are no open positions right now."
+        },
+        "seo": {
+          "title": "Careers",
+          "description": "Job openings at our school.",
+          "keywords": [
+            "careers",
+            "jobs",
+            "teaching jobs"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-job-detail",
+      "title": "Job detail",
+      "route": "/careers/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Job page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all jobs",
+          "applyText": "Apply now",
+          "attachmentsTitle": "Documents"
+        },
+        "seo": {
+          "title": "Job opening",
+          "description": "A job opening at our school.",
+          "keywords": [
+            "careers",
+            "jobs"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-board-notices",
+      "title": "Board notices",
+      "route": "/board-notices",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Board notices"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Education board notices",
+          "text": "The latest notices from the education boards, updated automatically.",
+          "openText": "Open notice",
+          "emptyText": "No board notices right now."
+        },
+        "seo": {
+          "title": "Board notices",
+          "description": "Latest education board notices.",
+          "keywords": [
+            "education board",
+            "notices"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-admission",
+      "title": "Admission",
+      "route": "/admission",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "form",
+          "label": "Form"
+        },
+        {
+          "key": "success",
+          "label": "Success message"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Online admission",
+          "text": "Apply in three steps: fill in the form, confirm your email with a code, and submit.",
+          "closedText": "Online admission is closed right now. Please check back later or contact the school office."
+        },
+        "form": {
+          "applicantTitle": "Applicant details",
+          "contactTitle": "Contact details",
+          "emailLabel": "Email",
+          "phoneLabel": "Mobile number (optional)",
+          "selectPlaceholder": "Choose...",
+          "sendCodeText": "Send verification code",
+          "codeTitle": "Check your email",
+          "codeText": "We sent a verification code to your email. Enter it below to submit your application.",
+          "codeLabel": "Verification code",
+          "submitText": "Submit application",
+          "changeEmailText": "Change email",
+          "missingText": "Please fill in:",
+          "errorText": "Something went wrong. Check your details and try again."
+        },
+        "success": {
+          "title": "Application submitted",
+          "text": "Thank you. The school will contact you about the next steps.",
+          "numberLabel": "Your application number"
+        },
+        "seo": {
+          "title": "Admission",
+          "description": "Apply online to our school.",
+          "keywords": [
+            "admission",
+            "apply",
+            "online admission"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-0-starter-citizen-charter",
+      "title": "Citizen charter",
+      "route": "/citizen-charter",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Intro"
+        },
+        {
+          "key": "hotlines",
+          "label": "Hotlines"
+        },
+        {
+          "key": "mpo",
+          "label": "MPO information"
+        },
+        {
+          "key": "info",
+          "label": "Information desk"
+        },
+        {
+          "key": "complaint",
+          "label": "Complaints"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Citizen charter",
+          "text": "Public information about our school, how to get information and how to raise a complaint."
+        },
+        "hotlines": {
+          "title": "Emergency and helplines",
+          "emergencyLabel": "Emergency"
+        },
+        "mpo": {
+          "title": "MPO information",
+          "enlistedText": "Enlisted in the MPO",
+          "notEnlistedText": "Not enlisted in the MPO",
+          "codeLabel": "MPO code",
+          "dateLabel": "MPO date",
+          "orderLabel": "Order number",
+          "mpoTeachersLabel": "MPO teachers",
+          "nonMpoTeachersLabel": "Non-MPO teachers",
+          "documentsTitle": "Documents"
+        },
+        "info": {
+          "title": "Information desk",
+          "officeHoursLabel": "Office hours",
+          "servicesTitle": "Services"
+        },
+        "complaint": {
+          "title": "Complaints",
+          "officeHoursLabel": "Office hours",
+          "processTitle": "How a complaint is handled"
+        },
+        "seo": {
+          "title": "Citizen charter",
+          "description": "Citizen charter of our school: MPO information, information desk, complaint officer and helplines.",
+          "keywords": [
+            "citizen charter",
+            "complaint",
+            "information service"
+          ],
+          "ogImage": ""
+        }
+      }
+    }
+  ],
+  "editorIcons": [
+    "GraduationCap",
+    "Users",
+    "Trophy",
+    "BookOpen",
+    "Heart",
+    "Lightbulb",
+    "ShieldCheck",
+    "Star",
+    "Calendar",
+    "Bell"
   ]
 }

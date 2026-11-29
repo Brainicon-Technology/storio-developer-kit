@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Local editor storage (never commit school content)
+/.cms/
+
+# SEO audit reports (npm run seo:audit)
+/seo-reports/

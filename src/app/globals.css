@@ -1,12 +1,43 @@
 @import "tailwindcss";
 
+/*
+ * Theme variables.
+ * <ThemeColors /> (in src/app/(site)/layout.tsx) overwrites these with the school's
+ * Theme settings colours (the manifest's customization.colors), and follows the colour
+ * pickers live in the Storio editor preview.
+ * Keep these fallbacks equal to the "default" values in public/storio.template.json.
+ * Key mapping: primaryColor -> --primary-color, accentColor -> --accent-color, ...
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-color: #0e704b;
+  --accent-color: #d97706;
+  --text-color: #1f2937;
+  --background-color: #ffffff;
+  --surface-color: #f8fafc;
+}
+
+/* Use the theme in Tailwind: bg-brand, text-accent, bg-surface, text-ink ... */
+@theme inline {
+  --color-brand: var(--primary-color);
+  --color-accent: var(--accent-color);
+  --color-ink: var(--text-color);
+  --color-page: var(--background-color);
+  --color-surface: var(--surface-color);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
 }
+
+/* HTML from the dashboard's rich text editor, shown with <RichText>. */
+.rich-text p { margin-bottom: 1em; }
+.rich-text h2, .rich-text h3 { font-weight: 700; margin: 1.5em 0 0.5em; }
+.rich-text ul { list-style: disc; padding-left: 1.5em; }
+.rich-text ol { list-style: decimal; padding-left: 1.5em; }
+.rich-text a { color: var(--primary-color); text-decoration: underline; }
+.rich-text img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+.rich-text table { width: 100%; border-collapse: collapse; }
+.rich-text td, .rich-text th { border: 1px solid rgb(0 0 0 / 0.1); padding: 0.5em; }

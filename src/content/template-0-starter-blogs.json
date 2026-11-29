@@ -1,0 +1,18 @@
+{
+  "intro": {
+    "title": "News and stories",
+    "text": "Stories from our classrooms, clubs and community.",
+    "readMoreText": "Read the story",
+    "emptyText": "No stories published yet.",
+    "allText": "All"
+  },
+  "seo": {
+    "title": "News",
+    "description": "News and stories from our school.",
+    "keywords": [
+      "news",
+      "blog"
+    ],
+    "ogImage": ""
+  }
+}

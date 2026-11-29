@@ -1,0 +1,16 @@
+{
+  "detail": {
+    "backText": "Back to all jobs",
+    "applyText": "Apply now",
+    "attachmentsTitle": "Documents"
+  },
+  "seo": {
+    "title": "Job opening",
+    "description": "A job opening at our school.",
+    "keywords": [
+      "careers",
+      "jobs"
+    ],
+    "ogImage": ""
+  }
+}

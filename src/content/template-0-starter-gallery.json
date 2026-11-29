@@ -1,0 +1,26 @@
+{
+  "intro": {
+    "title": "Gallery",
+    "text": "Moments from school life.",
+    "emptyText": "No photos yet.",
+    "closeLabel": "Close"
+  },
+  "albums": {
+    "title": "Albums",
+    "photosLabel": "photos"
+  },
+  "videos": {
+    "title": "Videos",
+    "watchText": "Watch"
+  },
+  "seo": {
+    "title": "Gallery",
+    "description": "Photos and videos from our school.",
+    "keywords": [
+      "gallery",
+      "photos",
+      "videos"
+    ],
+    "ogImage": ""
+  }
+}

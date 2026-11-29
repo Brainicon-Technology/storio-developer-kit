@@ -6,13 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "editor:sync": "node scripts/storio-editor-sync.mjs",
+    "editor:check": "node scripts/storio-editor-sync.mjs --check",
+    "pages:check": "node scripts/check-pages.mjs",
+    "seo:check": "node scripts/check-seo.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "storio:check": "npm run editor:check && npm run pages:check && npm run seo:check && npm run typecheck && npm run lint",
+    "prebuild": "node scripts/storio-template-id.mjs --check && node scripts/storio-editor-sync.mjs --check && node scripts/check-pages.mjs && node scripts/check-seo.mjs",
+    "template:id": "node scripts/storio-template-id.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "next": "16.3.0",
+    "@storio/template-sdk": "file:./packages/storio-template-sdk-1.1.0.tgz",
+    "lucide-react": "^0.554.0",
+    "next": "16.4.6",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "@storio/template-sdk": "file:./packages/storio-template-sdk-1.0.1.tgz"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -20,7 +31,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -1,0 +1,18 @@
+{
+  "intro": {
+    "title": "Online forms",
+    "text": "Applications, registrations and requests you can send us online.",
+    "openText": "Open the form",
+    "emptyText": "There are no open forms right now."
+  },
+  "seo": {
+    "title": "Online forms",
+    "description": "Applications and requests you can send to the school online.",
+    "keywords": [
+      "forms",
+      "online application",
+      "registration"
+    ],
+    "ogImage": ""
+  }
+}
