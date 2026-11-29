@@ -64,7 +64,7 @@ src/
 
 ### The sample pages
 
-Every SDK method (SDK 1.1.0) is used by at least one sample page, except `getCollection` / `getCollectionItem` (custom collections, coming) and `apiFetch` (the low-level call every method is built on; every endpoint has a named method, so use it only for an endpoint that doesn't yet). Each View starts with a comment listing its SDK methods, their return types and the loader that calls them, so you can see what a page reads before you read its markup.
+Every SDK method (SDK 1.1.0) is used by at least one sample page, except `apiFetch` (the low-level call every method is built on; every endpoint has a named method, so use it only for an endpoint that doesn't yet). Each View starts with a comment listing its SDK methods, their return types and the loader that calls them, so you can see what a page reads before you read its markup.
 
 | Route | Page key (`<id>-...`) | SDK methods |
 | :--- | :--- | :--- |
@@ -87,6 +87,7 @@ Every SDK method (SDK 1.1.0) is used by at least one sample page, except `getCol
 | `/admission` | `admission` | `getAdmissionFormConfig`, `sendAdmissionOTP`, `verifyAdmissionOTP`, `submitAdmissionApplication` |
 | `/citizen-charter` | `citizen-charter` | `getHotlines`, `getMpoInfo`, `getInformationService`, `getComplaintOfficer` |
 | `/forms`, `/forms/[code]`, `/forms/preview` | `forms`, `form-detail` | `getForms`, `getForm`, `uploadFormFile`, `submitFormResponse` |
+| `/facilities`, `/facilities/[id]`, `/facilities/preview` | `facilities`, `facility-detail` | `getCollection<T>('facilities')`, `getCollectionItem<T>('facilities', id)` (a custom collection) |
 | `/page/[slug]` | (none: all school data) | `getPageBySlug` (HTML or page-builder blocks) |
 | `/sitemap.xml` | (none) | `getPages` |
 
@@ -328,6 +329,8 @@ Every other piece of school data follows one pattern. Copy it from any sample pa
 **Live API vs. SDK types.** As of SDK 1.1.0 the live Storio API still differs from some of the SDK's TypeScript types: hero slides, notices, blogs, staff, gallery photos, albums, activities and board notices use other field names (a hero slide's `heading` instead of `title`, a notice's `publish_date`); media paths are relative (`/media/uploads/x.webp`) everywhere; events, event categories and institution cards come paginated (`{ count, results }`) although the SDK types them as arrays; and an event's detail is found by id only. `src/lib/normalize.ts` maps each record to its SDK type before Rule 1, so Views only see the documented types. Where the type already matches the API (testimonials, leadership messages, careers, forms), the normalizer only makes media URLs absolute. When you use a method, check its real response (`storio link`, then look at the data) and add a normalizer if it differs.
 
 **Filters and caching.** List methods take filters in their first argument, together with the tenant host: `storio.getBlogs({ category: 3, tenantHost })`, `getEvents({ categories: 2, tenantHost })`, `getNotices({ search: 'exam', tenantHost })`. The sample list pages read `?category=<slug>`, find the category's id and pass it on (`CategoryTabs`). GET requests are cached for 60 seconds by default; pass `next: { revalidate: 0 }` in the same object for data that must show right after a save (the layout, Theme settings and menu do).
+
+**Custom collections** (dashboard: Collections): a school can create its own record types, each with a slug and fields (text, number, date, boolean, image, file, richtext, relation). `storio.getCollection<T>(slug, { pageSize, tenantHost })` returns `{ count, results }` of items `{ id, data, order, ... }`, and `getCollectionItem<T>(slug, id)` one item (the id is a UUID). The template can't know a school's collections, so it names the one it expects (here the slug `facilities` with the fields `name`, `summary`, `description`, `image`, `capacity`) and the school creates it with those keys. `<T>` is only a promise to TypeScript: call with `Record<string, unknown>`, check each item at runtime and drop the ones that don't fit, so a school with other field names or no such collection (404) sees an empty page, never a crash. Items are school data (no pencil); the editor can't edit them in place yet. See `src/lib/collections.ts`, `FacilitiesView.tsx` and `FacilityDetailView.tsx`.
 
 **Forms built in the dashboard** (Dynamic Form Builder): `/forms` lists them (`getForms`), `/forms/[code]` renders one (`getForm`) from its `elements`, and a Server Action uploads each file (`uploadFormFile`) and sends the answers keyed by element id (`submitFormResponse`). See `src/lib/forms.ts`, `src/app/(site)/forms/actions.ts` and `FormView.tsx`. Field labels are school data; the template's own texts (button, messages) are page content.
 

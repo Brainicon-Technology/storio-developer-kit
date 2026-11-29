@@ -127,6 +127,9 @@ Reuse the existing loader if there is one (search `src/lib` for the SDK method).
 - **Media paths** are relative: make them absolute with `mediaUrl()`.
 - **A form the school built** (Dynamic Form Builder): reuse `/forms/[code]` (`FormView.tsx`), don't
   rebuild it.
+- **A custom collection** (`getCollection<T>` / `getCollectionItem<T>`): copy `src/lib/collections.ts`
+  (a data interface, a runtime check that drops items that don't fit, list + item loaders) and the
+  Facilities pages. Tell the developer which slug and field keys the school must create.
 
 ## 7. Verify (required, do not finish before this passes)
 

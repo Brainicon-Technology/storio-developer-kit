@@ -510,6 +510,70 @@
       }
     },
     {
+      "key": "template-10-starter-facilities",
+      "title": "Facilities",
+      "route": "/facilities",
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Facilities"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "intro": {
+          "title": "Facilities",
+          "text": "Classrooms, labs and spaces where our students learn and play.",
+          "capacityLabel": "Capacity",
+          "readMoreText": "View facility",
+          "emptyText": "No facilities listed yet."
+        },
+        "seo": {
+          "title": "Facilities",
+          "description": "The library, labs, playground and other facilities of Storio Model Academy.",
+          "keywords": [
+            "facilities",
+            "campus",
+            "library",
+            "laboratory"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-10-starter-facility-detail",
+      "title": "Facility detail",
+      "route": "/facilities/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Facility page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all facilities"
+        },
+        "seo": {
+          "title": "Facility",
+          "description": "A facility of Storio Model Academy.",
+          "keywords": [
+            "facilities",
+            "campus"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
       "key": "template-10-starter-contact",
       "title": "Contact",
       "route": "/contact",

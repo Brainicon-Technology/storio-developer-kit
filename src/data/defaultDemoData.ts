@@ -38,6 +38,7 @@ import type {
   StorioInstitutionCard,
 } from '@storio/template-sdk';
 
+import type { Facility } from '@/lib/collections';
 import type { ActivityItem } from '@/lib/normalize';
 
 /**
@@ -94,6 +95,7 @@ export const DEFAULT_DEMO_DATA: {
   eventCategories: StorioEventCategory[];
   calendarSettings: StorioCalendarSetting;
   forms: StorioForm[];
+  facilities: Facility[];
 } = {
   settings: {
     site_title: 'Storio Model Academy',
@@ -531,6 +533,50 @@ export const DEFAULT_DEMO_DATA: {
         { id: 'notes', type: 'textarea', label: 'Anything we should know?', helpText: 'Optional.' },
         { id: 'document', type: 'file', label: 'Attach a document', acceptedTypes: ['.pdf', '.jpg', '.png'] },
       ],
+    },
+  ],
+  facilities: [
+    {
+      id: '8f1c2a60-0000-4000-8000-000000000001',
+      order: 1,
+      is_published: true,
+      created_at: '2026-01-10T09:00:00Z',
+      updated_at: '2026-01-10T09:00:00Z',
+      data: {
+        name: 'Library',
+        summary: 'Over 12,000 books and a quiet reading hall.',
+        description: '<p>The library is open from 8 am to 5 pm on school days. Students can borrow two books for two weeks.</p>',
+        image: photo(2),
+        capacity: 120,
+      },
+    },
+    {
+      id: '8f1c2a60-0000-4000-8000-000000000002',
+      order: 2,
+      is_published: true,
+      created_at: '2026-01-10T09:00:00Z',
+      updated_at: '2026-01-10T09:00:00Z',
+      data: {
+        name: 'Science laboratory',
+        summary: 'Physics, chemistry and biology labs for practical classes.',
+        description: '<p>Three fully equipped labs, each with safety equipment and a trained lab assistant.</p>',
+        image: photo(3),
+        capacity: 40,
+      },
+    },
+    {
+      id: '8f1c2a60-0000-4000-8000-000000000003',
+      order: 3,
+      is_published: true,
+      created_at: '2026-01-10T09:00:00Z',
+      updated_at: '2026-01-10T09:00:00Z',
+      data: {
+        name: 'Playground',
+        summary: 'A football field, a basketball court and a play area.',
+        description: '<p>The playground is used for physical education, sports day and after-school clubs.</p>',
+        image: photo(5),
+        capacity: null,
+      },
     },
   ],
 };
