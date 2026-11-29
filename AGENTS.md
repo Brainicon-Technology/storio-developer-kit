@@ -34,6 +34,8 @@ must always agree.
 7. `[slug]` pages other than notice/blog/event can't be editor pages: add the route to `OTHER_ROUTES`
    in `src/lib/routes.ts`, and put their labels on an editor page with a preview route
    (`/activities/preview`, see `src/lib/preview.ts` and the skill's type D).
+8. A school's custom collection (`getCollection<T>` / `getCollectionItem<T>`): copy `src/lib/collections.ts`
+   (a data interface, a runtime check, list and item loaders) and the Facilities pages.
 
 ## Before finishing
 

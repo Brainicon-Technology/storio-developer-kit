@@ -6,11 +6,11 @@ import { editorPreviewOnly, previewMetadata } from '@/lib/preview';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
- * Editor page "template-10-starter-form-detail": the form detail layout with the school's first form, so the
+ * Editor page "template-0-starter-form-detail": the form detail layout with the school's first form, so the
  * admin can edit its labels in the Storio editor (see src/lib/preview.ts). Visitors are sent to /forms.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  return previewMetadata('template-10-starter-form-detail');
+  return previewMetadata('template-0-starter-form-detail');
 }
 
 export default async function FormPreviewPage({ searchParams }: PageProps<'/forms/preview'>) {

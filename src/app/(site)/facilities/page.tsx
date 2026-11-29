@@ -7,7 +7,7 @@ import { resolveTenant } from '@/lib/tenant';
 
 /** The school's "facilities" custom collection (getCollection). See src/lib/collections.ts. */
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('template-10-starter-facilities');
+  return pageMetadata('template-0-starter-facilities');
 }
 
 export default async function FacilitiesPage() {

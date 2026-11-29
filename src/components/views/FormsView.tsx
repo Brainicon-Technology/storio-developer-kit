@@ -12,7 +12,7 @@ import { CmsField, CmsSection } from '@/lib/storio-editor/site';
 
 import { useFormsText } from '@/components/cms/useFormsText';
 
-const PAGE = 'template-10-starter-forms';
+const PAGE = 'template-0-starter-forms';
 
 /** The school's online forms (Dynamic Form Builder). Each one opens at /forms/<code>. */
 export function FormsView({ forms }: { forms: StorioForm[] }) {

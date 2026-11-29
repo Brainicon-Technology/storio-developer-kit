@@ -17,7 +17,7 @@ import { CategoryTabs } from '@/components/site/CategoryTabs';
 import { useBlogsText } from '@/components/cms/useBlogsText';
 import { formatDate } from '@/lib/format';
 
-const PAGE = 'template-10-starter-blogs';
+const PAGE = 'template-0-starter-blogs';
 
 /**
  * Blog list (getBlogs). Fixed texts are page content; each post's title is a record field

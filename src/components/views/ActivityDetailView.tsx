@@ -25,7 +25,7 @@ import { formatDate } from '@/lib/format';
  * /activities/<slug> page shows the same labels. activity is null only on the preview route when
  * the school has no activity yet.
  */
-const PAGE = 'template-10-starter-activity-detail';
+const PAGE = 'template-0-starter-activity-detail';
 
 export function ActivityDetailView({ activity }: { activity: StorioActivityItem | null }) {
   const { detail } = useActivityDetailText();

@@ -20,7 +20,7 @@ import { useAboutText } from '@/components/cms/useAboutText';
 import { MaterialIcon } from '@/components/site/MaterialIcon';
 import { RichText, textToHtml } from '@/components/site/RichText';
 
-const PAGE = 'template-10-starter-about';
+const PAGE = 'template-0-starter-about';
 
 export interface AboutData {
   profile: StorioInstitutionProfile | null;

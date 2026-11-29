@@ -27,7 +27,7 @@ npm run template:id -- template-9-sunrise   # set the template id everywhere (ke
 
 **Creating or changing a page or section: always follow the `storio-page` skill** (`.claude/skills/storio-page/SKILL.md`), then run `npm run storio:check` until it is clean. Hooks in `.claude/settings.json` run `pages:check` after each edit and before finishing. The build also runs it.
 
-There is no test runner. The editor UI is not in this repo: test pencils and saving behind a local storio-cms (docs/Storio_Editor_Template_Guide.md §9).
+There is no test runner. The editor UI is not in this repo: test pencils and saving behind a local storio-cms (docs/Storio_Editor_Template_Guide.md §9.2). There the template must run as a production build (`npm run build && npm start -- -p <port>`): a dev server doesn't hydrate behind the Storio gateway (no pencils). `.env.local` must point at the same backend and school the editor saves to; `NEXT_PUBLIC_*` values are built in, so rebuild after changing them.
 
 Storio CLI commands: `storio link` sets `NEXT_PUBLIC_STORIO_TENANT_HOST` in `.env.local`. `storio dev`, `storio unlink`, `storio validate` and `storio publish` do what their names say.
 

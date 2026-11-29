@@ -18,7 +18,7 @@ import { RichText } from '@/components/site/RichText';
  * no pencils. The only template text is the link of a Form block, borrowed from the Online forms
  * page's "detail" section (a [slug] route can't be an editor page itself).
  */
-const FORMS_PAGE = 'template-10-starter-forms';
+const FORMS_PAGE = 'template-0-starter-forms';
 
 export function CustomPageView({ page }: { page: StorioCustomPage }) {
   const { intro } = useFormsText();

@@ -25,7 +25,7 @@ import { formatDate } from '@/lib/format';
  * shared with the Careers list and stay in its "intro" section. job is null only on the preview
  * route when the school has no job yet.
  */
-const PAGE = 'template-10-starter-job-detail';
+const PAGE = 'template-0-starter-job-detail';
 
 export function JobDetailView({ job }: { job: StorioCareer | null }) {
   const { intro } = useCareersText();

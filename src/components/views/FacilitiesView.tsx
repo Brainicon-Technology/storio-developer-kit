@@ -12,7 +12,7 @@ import { CmsField, CmsSection } from '@/lib/storio-editor/site';
 import { useFacilitiesText } from '@/components/cms/useFacilitiesText';
 import { facilityPath, type Facility } from '@/lib/collections';
 
-const PAGE = 'template-10-starter-facilities';
+const PAGE = 'template-0-starter-facilities';
 
 /**
  * The school's "facilities" custom collection (dashboard: Collections). Each item's fields

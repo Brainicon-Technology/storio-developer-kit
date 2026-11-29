@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 import { resolveTenant } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('template-10-starter-activities');
+  return pageMetadata('template-0-starter-activities');
 }
 
 /** /activities?category=<slug>: the category's id goes to the SDK filter. */

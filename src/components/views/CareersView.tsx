@@ -14,7 +14,7 @@ import { useCareersText } from '@/components/cms/useCareersText';
 import { jobTypeLabel } from '@/lib/careers';
 import { formatDate } from '@/lib/format';
 
-const PAGE = 'template-10-starter-careers';
+const PAGE = 'template-0-starter-careers';
 
 /** Job openings (getCareers). */
 export function CareersView({ jobs }: { jobs: StorioCareer[] }) {

@@ -8,13 +8,13 @@ import { resolveTenant } from '@/lib/tenant';
 
 /**
  * One form (getForm). Not an editor page: its labels and fallback SEO come from the editor page
- * "template-10-starter-form-detail", edited at /forms/preview (src/lib/preview.ts).
+ * "template-0-starter-form-detail", edited at /forms/preview (src/lib/preview.ts).
  */
 export async function generateMetadata({ params }: PageProps<'/forms/[code]'>): Promise<Metadata> {
   const { code } = await params;
   const form = await loadForm(code, await resolveTenant());
   if (!form) return {};
-  const base = await pageMetadata('template-10-starter-form-detail');
+  const base = await pageMetadata('template-0-starter-form-detail');
   return { ...base, title: form.title, description: form.description?.slice(0, 160) || base.description };
 }
 

@@ -9,13 +9,13 @@ import { resolveTenant } from '@/lib/tenant';
 
 /**
  * One job. Not an editor page: its labels and fallback SEO come from the editor page
- * "template-10-starter-job-detail", edited at /careers/preview (src/lib/preview.ts).
+ * "template-0-starter-job-detail", edited at /careers/preview (src/lib/preview.ts).
  */
 export async function generateMetadata({ params }: PageProps<'/careers/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const job = await loadJob(slug, await resolveTenant());
   if (!job) return {};
-  const base = await pageMetadata('template-10-starter-job-detail');
+  const base = await pageMetadata('template-0-starter-job-detail');
   return { ...base, title: job.title, description: htmlToText(job.description).slice(0, 160) || base.description };
 }
 

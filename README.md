@@ -69,7 +69,7 @@ Read them in this order:
 | **Standalone Preview** | `npm run dev` (or after `storio unlink`) | Default page content + demo data (`src/data/defaultDemoData.ts`). No backend needed. |
 | **Linked school** | `storio login`, `storio link`, `storio dev` | A real school's data from Storio (the Storio demo school). |
 
-The visual editor itself runs in the Storio dashboard, where your template shows once a version is published and approved. Storio team members can test it on a local Storio (Editor Template Guide, section 9.2).
+The visual editor itself runs in the Storio dashboard, where your template shows once a version is published and approved. Storio team members can test it on a local Storio (Editor Template Guide, section 9.2): there the template must run as a production build (`npm run build`, `npm start`), since a dev server shows no pencils behind the Storio gateway.
 
 ---
 

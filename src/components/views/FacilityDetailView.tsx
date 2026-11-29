@@ -21,7 +21,7 @@ import type { Facility } from '@/lib/collections';
  * "...-facility-detail" (src/lib/preview.ts); the capacity label is shared with the list page.
  * facility is null only on the preview route when the school has no facility yet.
  */
-const PAGE = 'template-10-starter-facility-detail';
+const PAGE = 'template-0-starter-facility-detail';
 
 export function FacilityDetailView({ facility }: { facility: Facility | null }) {
   const { detail } = useFacilityDetailText();

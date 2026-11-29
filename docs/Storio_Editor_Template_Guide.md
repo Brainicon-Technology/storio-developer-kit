@@ -53,6 +53,8 @@ src/
   lib/<area>.ts                     one loader per SDK method (notices.ts, blogs.ts, academics.ts...)
   lib/normalize.ts                  maps live API records to the SDK types (see section 8.1)
   lib/routes.ts                     this template's routes; keeps menus free of 404s
+  lib/preview.ts                    preview routes: editor pages for detail labels (/activities/preview...)
+  lib/collections.ts                a custom collection (getCollection / getCollectionItem), typed and checked
   data/defaultDemoData.ts           demo data for every SDK method (Standalone Preview only)
   components/cms/                   providers, use<Page>Text helpers, ThemeField, ThemeColors, EditorOnly
   app/(site)/<route>/page.tsx       server page: metadata + school data
@@ -362,6 +364,8 @@ With storio-cms running locally (backend on `:8000`, dashboard on `:3000`):
    storio link --local
    ```
 
+   Check `.env.local`: `NEXT_PUBLIC_API_URL` must be your local backend (`http://127.0.0.1:8000`) and `NEXT_PUBLIC_STORIO_TENANT_HOST` the local school. If it still points to Storio cloud, the editor saves locally but your site reads another server, so saved changes never show. `NEXT_PUBLIC_*` values are built in: rebuild after changing them.
+
 2. **Publish:** increase `"version"` in the manifest, run `storio publish --local`, and approve the submission in the local SaaS admin. Repeat this after every manifest change.
 3. **Tell the gateway where the template runs:** in storio-cms `frontend-next/.env.local`, add `TEMPLATE_<ID>_INTERNAL_URL=http://localhost:<port>`, with your template id in capitals and `_` (for `template-9-sunrise`: `TEMPLATE_TEMPLATE_9_SUNRISE_INTERNAL_URL=http://localhost:3009`). Restart the dashboard.
 4. **Run the template as a production build** on that port (a dev server does not hydrate behind the gateway, so it shows no pencils):
@@ -378,7 +382,9 @@ With storio-cms running locally (backend on `:8000`, dashboard on `:3000`):
    - **Save draft** keeps the live site unchanged; **Publish** changes it; **Reset** brings back the default;
    - the Style tab works for texts, images and icons;
    - Theme settings: colours and header/footer texts follow live, the menu changes after publish;
-   - a notice title changed on its detail page also changes on the dashboard's Notices page.
+   - a notice title changed on its detail page also changes on the dashboard's Notices page;
+   - the preview pages ("Activity detail", "Job detail", "Form detail", "Facility detail") show the school's first record, and a label saved there shows on every record page of that type (`/activities/<slug>`...);
+   - a preview route opened outside the editor (`/activities/preview`) redirects to its list page.
 
 If the classic customizer opens instead: check that the new version is published **and** approved, that `features` contains `template_customization`, and that the school's live design uses this template.
 
@@ -395,6 +401,9 @@ If the classic customizer opens instead: check that the new version is published
 | Theme settings colours change nothing | The design uses fixed colours (`bg-green-700`). Use `bg-brand`, `text-accent`... |
 | A dashboard change does not show | The dashboard uses your last **approved** version. Increase `version`, publish, approve. |
 | Admins have no Templates menu | `features` is missing `template_customization`. |
+| No pencil anywhere in the editor, typing doesn't change the preview | The template runs as a dev server (`npm run dev` / `storio dev`): it does not hydrate behind the Storio gateway. Run a production build (`npm run build`, then `npm start -- -p <port>`). |
+| A saved change shows in the editor but not on the site | The site reads another backend or school than the editor saves to: check `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_STORIO_TENANT_HOST` in `.env.local`, then rebuild. |
+| A detail page (`/activities/<slug>`) has no pencils | Expected: its labels are edited on its preview page ("Activity detail" in the editor's page menu, section 8). |
 
 ---
 

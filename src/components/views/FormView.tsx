@@ -28,7 +28,7 @@ import { EmptyInEditor, useInEditor } from '@/components/cms/EditorOnly';
  * a panel also shows the messages a visitor sees only after sending, so they get a pencil too.
  * form is null only on the preview route when the school has no open form yet.
  */
-const PAGE = 'template-10-starter-form-detail';
+const PAGE = 'template-0-starter-form-detail';
 const initialState: FormSubmitState = { status: 'idle' };
 const field = 'mt-1 w-full rounded-lg border border-black/20 bg-page px-3 py-2';
 
