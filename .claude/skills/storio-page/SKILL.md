@@ -9,6 +9,10 @@ Every page of this template must be editable by a school in the Storio dashboard
 recipe for every new page or section, and for any change to a page's markup. Never skip a step:
 the Storio backend refuses saves for pages, sections and fields it does not know.
 
+**Design freely.** The sample Views are deliberately simple: copy their structure (hooks, loaders,
+`<CmsSection>`/`<CmsField>`), never their look. Build whatever UI the developer asks for: layout,
+components, styles, animations, UI libraries. The rules below are about structure, not design.
+
 `npm run pages:check` and `npm run editor:check` verify the result. The build runs both, so a page
 that breaks these rules cannot be published.
 

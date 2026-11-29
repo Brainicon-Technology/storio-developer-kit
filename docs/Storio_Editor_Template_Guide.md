@@ -2,6 +2,8 @@
 
 How to build a Storio template that school administrators can edit visually from the Storio dashboard.
 
+**What the starter kit is.** A structure, with a simple UI on top. The sample pages use every Storio backend function (all SDK methods) and show the right way to load the school's data and to make every text, image and icon editable from the school's admin panel. Their design is intentionally plain: it exists to show the pattern. You build your own UI on this structure, as different as you like, and it stays compatible with Storio and editable by every school. Section 2 ([Bring your own design](#bring-your-own-design)) lists what you may change freely and the few things to keep.
+
 The starter kit uses no editor library. Everything the editor needs is already in this repository:
 
 | Part | Where | What it does |

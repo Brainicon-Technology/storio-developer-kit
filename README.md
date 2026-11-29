@@ -2,12 +2,14 @@
 
 The starting point for building a **Storio template**: a Next.js website that schools on the Storio platform install and edit from their dashboard.
 
-It comes ready to use:
+**The design is yours. The structure is ours.** The kit ships a deliberately simple UI: plain pages that show every Storio backend function (all SDK methods) wired up the right way and editable from the school's admin panel. It is a working reference, not a theme to keep. Replace the look completely (layout, components, styles, animations, any UI library) and keep the structure underneath: the data loaders, the editable fields and the manifest. Then your template works on Storio and every school can edit it. See [Bring your own design](./docs/Storio_Editor_Template_Guide.md#bring-your-own-design).
+
+What the structure gives you:
 
 - **School data connected** with `@storio/template-sdk`: settings, notices, blogs, staff, events and more.
 - **Editable from the Storio dashboard** with the Storio editor kit (`src/lib/storio-editor/`, no library to install): every static text, image and icon, page SEO, theme colours, the menu and the header/footer texts.
 - **SEO built in, per school**: canonical URLs, share cards, structured data (School, articles, events, jobs, FAQ), robots.txt, a full sitemap, analytics, the school's SEO settings and indexing switch (`src/lib/seo.ts`, `src/lib/schema.ts`).
-- **Sample pages for the SDK's methods** (SDK 1.1.0) that already follow every rule: Home, About, Contact, Notices, News, Events, Activities, Staff, Gallery, FAQ, Academics, Results, Calendar, Careers, Board notices, Admission, Online forms, Facilities (a custom collection), Citizen charter, custom pages and the sitemap. Each page starts with a comment listing the SDK methods it uses and what they return. Keep the pages your design needs, delete the rest ([Editor Template Guide](./docs/Storio_Editor_Template_Guide.md#the-sample-pages)).
+- **Sample pages for the SDK's methods** (SDK 1.1.0), simple on purpose, that already follow every rule: Home, About, Contact, Notices, News, Events, Activities, Staff, Gallery, FAQ, Academics, Results, Calendar, Careers, Board notices, Admission, Online forms, Facilities (a custom collection), Citizen charter, custom pages and the sitemap. Each page starts with a comment listing the SDK methods it uses and what they return. Restyle them freely, keep the pages your design needs, delete the rest ([Editor Template Guide](./docs/Storio_Editor_Template_Guide.md#the-sample-pages)).
 
 > Looking for the old starter kit (without the editor)? `npx degit Brainicon-Technology/storio-developer-kit#v1-legacy my-template`
 

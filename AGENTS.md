@@ -5,6 +5,9 @@ Rules for coding agents working on this Storio template. Claude Code also reads 
 
 ## Goal
 
+The sample UI is deliberately simple: it shows the structure (every SDK method wired, every text
+editable), not a design to keep. Build any UI the developer asks for; keep the structure below.
+
 Every page must be editable by a school in the Storio dashboard editor. The Storio backend refuses
 saves for pages, sections and fields it doesn't know, so the manifest, the content JSON and the code
 must always agree.
