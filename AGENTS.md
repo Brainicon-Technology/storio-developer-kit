@@ -38,6 +38,13 @@ must always agree.
 8. A school's custom collection (`getCollection<T>` / `getCollectionItem<T>`): copy `src/lib/collections.ts`
    (a data interface, a runtime check, list and item loaders) and the Facilities pages.
 
+## SEO
+
+Follow `.claude/skills/storio-seo/SKILL.md` (it applies to any agent): metadata helpers on every page,
+structured data on record pages, sitemap entries, one `<h1>`, no hardcoded domain. To audit a
+published school site: `npm run seo:audit -- <url>`, then fix the `template` issues in code and hand
+the `content` checklist to the school.
+
 ## Before finishing
 
 ```bash

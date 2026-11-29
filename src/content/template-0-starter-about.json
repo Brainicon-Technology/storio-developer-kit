@@ -1,7 +1,7 @@
 {
   "intro": {
     "title": "About our school",
-    "text": "Founded in 1998, Storio Model Academy has helped thousands of students reach their goals.",
+    "text": "Founded in 1998, our school has helped thousands of students reach their goals.",
     "image": "/images/about.svg"
   },
   "profile": {
@@ -50,7 +50,7 @@
   },
   "seo": {
     "title": "About",
-    "description": "Learn about the history and values of Storio Model Academy.",
+    "description": "Learn about the history and values of our school.",
     "keywords": [
       "about",
       "school history"

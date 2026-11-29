@@ -86,6 +86,7 @@ The visual editor itself runs in the Storio dashboard, where your template shows
 | `npm run editor:check` | Check the manifest, content and icons without changing anything |
 | `npm run pages:check` | Check the code: every section, field and path editable, no static text in the markup, routes and SEO |
 | `npm run seo:check` | Check SEO: metadata on every page, canonical URLs on record pages, no hardcoded domain, robots.txt and sitemap |
+| `npm run seo:audit -- <url>` | After publishing: crawl a school's live site and write an SEO report (`seo-reports/`), split into template fixes and school content fixes |
 | `npm run storio:check` | All checks: `editor:check`, `pages:check`, `seo:check`, typecheck, lint |
 | `npm run check:links` | With the site running: follow every internal link and list the broken ones (`-- <url>` for another address) |
 
@@ -95,7 +96,7 @@ The visual editor itself runs in the Storio dashboard, where your template shows
 
 The repo ships rules for coding agents, so a page an agent creates is editable in the Storio dashboard without extra prompting:
 
-- **Claude Code:** the `storio-page` skill (`.claude/skills/storio-page/`) loads by itself when you ask for a page or section ("add a Facilities page"). Hooks in `.claude/settings.json` run `pages:check` after every edit and before the agent finishes, and send any problem back to it. Type `/storio-page` to call the skill by name.
+- **Claude Code:** the `storio-page` skill (`.claude/skills/storio-page/`) loads by itself when you ask for a page or section ("add a Facilities page"). The `storio-seo` skill (`.claude/skills/storio-seo/`) loads for anything about SEO: it keeps new pages SEO-ready and, after publishing, audits a school's live site ("audit https://school.storio.cloud") and fixes what belongs to the template. Hooks in `.claude/settings.json` run `pages:check` after every edit and before the agent finishes, and send any problem back to it. Type `/storio-page` to call the skill by name.
 - **Other agents** (Cursor, Copilot, Codex...): `AGENTS.md` has the same rules.
 - **Any tool:** `npm run build` runs `pages:check`, so a page that can't be edited never builds or publishes.
 

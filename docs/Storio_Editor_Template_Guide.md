@@ -343,7 +343,13 @@ The template runs on many schools' domains, so SEO is built from each request, n
 
 These settings fields come from the live API but are not in SDK 1.1.0's `StorioSettingsResponse` yet: `schoolSeo()` reads and checks them. A new page needs only `pageMetadata('<key>')` (or `recordMetadata` for a record page) and, if it's public, an entry in the sitemap. A record page also renders its structured data: `<JsonLd data={await recordSchemas(...)} />` (see `src/app/(site)/blogs/[slug]/page.tsx`).
 
-`npm run seo:check` (part of `storio:check` and the build) fails when a page has no metadata helper, a record page has no own canonical, a domain is hardcoded, or robots.txt / sitemap.xml are missing, and notes record pages without structured data or missing from the sitemap. After publishing, test a page with Google's Rich Results Test.
+`npm run seo:check` (part of `storio:check` and the build) fails when a page has no metadata helper, a record page has no own canonical, a domain is hardcoded, or robots.txt / sitemap.xml are missing, and notes record pages without structured data or missing from the sitemap. After publishing, audit a school's live site:
+
+```bash
+npm run seo:audit -- https://<school domain>
+```
+
+It crawls the sitemap and every internal link (status, title, description, canonical, share card, `<h1>`, image `alt`, structured data, robots.txt) and writes `seo-reports/seo-<host>-<date>.md`, split into **template** issues (fix in code, publish a new version: it fixes every school) and **content** issues (a checklist for the school's admin: page SEO sections in the editor, Settings > SEO, record summaries and images). Then test a page of each kind with Google's Rich Results Test. With Claude Code, the `storio-seo` skill runs the audit and fixes the template issues for you.
 
 ---
 

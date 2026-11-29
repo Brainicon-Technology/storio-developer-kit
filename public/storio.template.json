@@ -282,7 +282,7 @@
       "defaults": {
         "hero": {
           "badge": "Admissions open for 2026-2027",
-          "title": "Welcome to Storio Model Academy",
+          "title": "Welcome to our school",
           "subtitle": "A caring school where every student learns, grows and leads.",
           "primaryText": "Apply Now",
           "primaryHref": "/admission",
@@ -336,7 +336,7 @@
         },
         "seo": {
           "title": "Home",
-          "description": "Storio Model Academy: strong academics, small classes, and a caring community.",
+          "description": "A school with strong academics, small classes and a caring community.",
           "keywords": [
             "school",
             "admissions",
@@ -383,7 +383,7 @@
       "defaults": {
         "intro": {
           "title": "About our school",
-          "text": "Founded in 1998, Storio Model Academy has helped thousands of students reach their goals.",
+          "text": "Founded in 1998, our school has helped thousands of students reach their goals.",
           "image": "/images/about.svg"
         },
         "profile": {
@@ -432,7 +432,7 @@
         },
         "seo": {
           "title": "About",
-          "description": "Learn about the history and values of Storio Model Academy.",
+          "description": "Learn about the history and values of our school.",
           "keywords": [
             "about",
             "school history"
@@ -501,7 +501,7 @@
         },
         "seo": {
           "title": "Online form",
-          "description": "An online form of Storio Model Academy.",
+          "description": "An online form of our school.",
           "keywords": [
             "forms"
           ],
@@ -533,7 +533,7 @@
         },
         "seo": {
           "title": "Facilities",
-          "description": "The library, labs, playground and other facilities of Storio Model Academy.",
+          "description": "The library, labs, playground and other facilities of our school.",
           "keywords": [
             "facilities",
             "campus",
@@ -564,7 +564,7 @@
         },
         "seo": {
           "title": "Facility",
-          "description": "A facility of Storio Model Academy.",
+          "description": "A facility of our school.",
           "keywords": [
             "facilities",
             "campus"
@@ -606,7 +606,7 @@
         },
         "seo": {
           "title": "Contact",
-          "description": "Contact Storio Model Academy by phone, email or the contact form.",
+          "description": "Contact the school by phone, email or the contact form.",
           "keywords": [
             "contact"
           ],
@@ -642,7 +642,7 @@
         },
         "seo": {
           "title": "Notices",
-          "description": "Latest notices and announcements from Storio Model Academy.",
+          "description": "Latest notices and announcements from our school.",
           "keywords": [
             "notices",
             "announcements"
@@ -695,7 +695,7 @@
         },
         "seo": {
           "title": "News",
-          "description": "News and stories from Storio Model Academy.",
+          "description": "News and stories from our school.",
           "keywords": [
             "news",
             "blog"
@@ -748,7 +748,7 @@
         },
         "seo": {
           "title": "Events",
-          "description": "Upcoming events at Storio Model Academy.",
+          "description": "Upcoming events at our school.",
           "keywords": [
             "events",
             "calendar"
@@ -801,7 +801,7 @@
         },
         "seo": {
           "title": "Activities",
-          "description": "Sports, clubs and co-curricular activities at Storio Model Academy.",
+          "description": "Sports, clubs and co-curricular activities at our school.",
           "keywords": [
             "activities",
             "clubs",
@@ -831,7 +831,7 @@
         },
         "seo": {
           "title": "Activity",
-          "description": "Clubs, sports and activities at Storio Model Academy.",
+          "description": "Clubs, sports and activities at our school.",
           "keywords": [
             "activities",
             "clubs"
@@ -863,7 +863,7 @@
         },
         "seo": {
           "title": "Staff",
-          "description": "Meet the teachers and staff of Storio Model Academy.",
+          "description": "Meet the teachers and staff of our school.",
           "keywords": [
             "teachers",
             "staff"
@@ -911,7 +911,7 @@
         },
         "seo": {
           "title": "Gallery",
-          "description": "Photos and videos from Storio Model Academy.",
+          "description": "Photos and videos from our school.",
           "keywords": [
             "gallery",
             "photos",
@@ -944,7 +944,7 @@
         },
         "seo": {
           "title": "FAQ",
-          "description": "Answers to common questions about Storio Model Academy.",
+          "description": "Answers to common questions about our school.",
           "keywords": [
             "faq",
             "questions"
@@ -1013,7 +1013,7 @@
         },
         "seo": {
           "title": "Academics",
-          "description": "Programmes, class routines and syllabuses at Storio Model Academy.",
+          "description": "Programmes, class routines and syllabuses at our school.",
           "keywords": [
             "academics",
             "class routine",
@@ -1053,7 +1053,7 @@
         },
         "seo": {
           "title": "Results",
-          "description": "Exam results of Storio Model Academy.",
+          "description": "Exam results of our school.",
           "keywords": [
             "results",
             "exam"
@@ -1086,7 +1086,7 @@
         },
         "seo": {
           "title": "Calendar",
-          "description": "Academic calendar of Storio Model Academy: term dates, exams and holidays.",
+          "description": "Academic calendar of our school: term dates, exams and holidays.",
           "keywords": [
             "calendar",
             "holidays",
@@ -1122,7 +1122,7 @@
         },
         "seo": {
           "title": "Careers",
-          "description": "Job openings at Storio Model Academy.",
+          "description": "Job openings at our school.",
           "keywords": [
             "careers",
             "jobs",
@@ -1154,7 +1154,7 @@
         },
         "seo": {
           "title": "Job opening",
-          "description": "A job opening at Storio Model Academy.",
+          "description": "A job opening at our school.",
           "keywords": [
             "careers",
             "jobs"
@@ -1245,7 +1245,7 @@
         },
         "seo": {
           "title": "Admission",
-          "description": "Apply online to Storio Model Academy.",
+          "description": "Apply online to our school.",
           "keywords": [
             "admission",
             "apply",
@@ -1317,7 +1317,7 @@
         },
         "seo": {
           "title": "Citizen charter",
-          "description": "Citizen charter of Storio Model Academy: MPO information, information desk, complaint officer and helplines.",
+          "description": "Citizen charter of our school: MPO information, information desk, complaint officer and helplines.",
           "keywords": [
             "citizen charter",
             "complaint",

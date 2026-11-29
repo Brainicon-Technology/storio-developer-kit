@@ -12,6 +12,7 @@
     "editor:check": "node scripts/storio-editor-sync.mjs --check",
     "pages:check": "node scripts/check-pages.mjs",
     "seo:check": "node scripts/check-seo.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "storio:check": "npm run editor:check && npm run pages:check && npm run seo:check && npm run typecheck && npm run lint",
     "prebuild": "node scripts/storio-template-id.mjs --check && node scripts/storio-editor-sync.mjs --check && node scripts/check-pages.mjs && node scripts/check-seo.mjs",
     "template:id": "node scripts/storio-template-id.mjs",

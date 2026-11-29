@@ -22,9 +22,12 @@ npm run editor:sync    # copy src/content/*.json into the manifest's editorPages
 npm run editor:check   # the same checks without writing
 npm run pages:check    # the code: every section/field/path editable, no static text in JSX, routes, SEO
 npm run seo:check      # metadata helpers on every page, record canonicals, no hardcoded domain, robots/sitemap
+npm run seo:audit -- https://school.storio.cloud   # crawl a published site, report in seo-reports/ (template vs content issues)
 npm run storio:check   # editor:check + pages:check + seo:check + typecheck + lint (run before finishing any page work)
 npm run template:id -- template-9-sunrise   # set the template id everywhere (keys, content file names)
 ```
+
+**SEO work (metadata, schema, sitemap, auditing a live school site): follow the `storio-seo` skill** (`.claude/skills/storio-seo/SKILL.md`).
 
 **Creating or changing a page or section: always follow the `storio-page` skill** (`.claude/skills/storio-page/SKILL.md`), then run `npm run storio:check` until it is clean. Hooks in `.claude/settings.json` run `pages:check` after each edit and before finishing. The build also runs it.
 
