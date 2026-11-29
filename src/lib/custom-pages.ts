@@ -3,7 +3,7 @@ import { storio, type StorioCustomPage } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
 import { htmlToText } from '@/components/site/RichText';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import type { TenantContext } from './tenant';
 
 /**
@@ -17,12 +17,12 @@ import type { TenantContext } from './tenant';
  * no editor page, no pencils.
  */
 export const loadCustomPage = cache(async function loadCustomPage(slug: string, ctx: TenantContext): Promise<StorioCustomPage | null> {
-  const real = await safely(storio.getPageBySlug(slug, ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getPageBySlug(slug, ctx.tenantHost));
   return withDemoRecord(real, DEFAULT_DEMO_DATA.customPages.find((p) => p.slug === slug), ctx.isStandalone);
 });
 
 export async function loadCustomPages(ctx: TenantContext): Promise<StorioCustomPage[]> {
-  const real = (await safely(storio.getPages(ctx.tenantHost)))?.filter((p) => p.is_published !== false) ?? null;
+  const real = (await fromStorio(ctx, () => storio.getPages(ctx.tenantHost)))?.filter((p) => p.is_published !== false) ?? null;
   return withDemoFallback(real, DEFAULT_DEMO_DATA.customPages, ctx.isStandalone);
 }
 

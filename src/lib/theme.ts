@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { storio } from '@storio/template-sdk';
 
 import manifest from '../../public/storio.template.json';
+import { fromStorio } from './data';
 import { cleanMenu } from './routes';
 import type { TenantContext } from './tenant';
 
@@ -47,7 +48,7 @@ function manifestDefaults(): ThemeValues {
 /** The school's Theme settings values, each falling back to its manifest default. */
 export const loadTheme = cache(async function loadTheme(ctx: TenantContext): Promise<ThemeValues> {
   // revalidate: 0, so a saved Theme setting shows right away (see loadLayout in ./site.ts).
-  const saved = (await storio.getCustomization({ tenantHost: ctx.tenantHost, next: { revalidate: 0 } }).catch(() => null))?.config ?? {};
+  const saved = (await fromStorio(ctx, () => storio.getCustomization({ tenantHost: ctx.tenantHost, next: { revalidate: 0 } })))?.config ?? {};
   return themeFromConfig(saved);
 });
 

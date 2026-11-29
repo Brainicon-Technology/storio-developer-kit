@@ -50,7 +50,7 @@ src/
   lib/theme.ts                      Theme settings values (customization + navigation)
   lib/site.ts                       getLayout: settings, Theme settings and menu in one call
   lib/tenant.ts                     resolveTenant(): Standalone Preview or tenant
-  lib/data.ts                       withDemoFallback(), withDemoRecord(), safely(): Rule 1
+  lib/data.ts                       withDemoFallback(), withDemoRecord(), fromStorio(): Rule 1
   lib/seo.ts                        pageMetadata(), siteMetadata()
   lib/<area>.ts                     one loader per SDK method (notices.ts, blogs.ts, academics.ts...)
   lib/normalize.ts                  maps live API records to the SDK types (see section 8.1)
@@ -386,11 +386,11 @@ Every other piece of school data follows one pattern. Copy it from any sample pa
 1. **A loader in `src/lib/<area>.ts`** calls one SDK method and applies Rule 1:
    ```ts
    export async function loadStaff(ctx: TenantContext): Promise<StorioStaffMember[]> {
-     const real = normalizeStaff(await safely(storio.getStaff(ctx.tenantHost)));
+     const real = normalizeStaff(await fromStorio(ctx, () => storio.getStaff(ctx.tenantHost)));
      return withDemoFallback(real, DEFAULT_DEMO_DATA.staff, ctx.isStandalone);
    }
    ```
-   - `safely()` turns a network or server error into "no data", so a failing endpoint never breaks the page.
+   - `fromStorio()` calls the SDK only for a real school (in Standalone Preview there is no school to ask, so no backend is needed and the terminal stays quiet) and turns a network or server error into "no data", so a failing endpoint never breaks the page.
    - `withDemoFallback()` / `withDemoRecord()` show demo data in Standalone Preview only; a real school gets its own data or an empty state.
    - Add demo data for the method in `src/data/defaultDemoData.ts`.
 2. **The server page** calls the loaders (in parallel with `Promise.all`) and passes the results to its View as props.

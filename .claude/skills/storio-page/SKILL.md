@@ -122,7 +122,7 @@ Copy `src/app/(site)/staff/page.tsx`:
 ## 6. School data (type B): a loader in `src/lib/<area>.ts`
 
 Reuse the existing loader if there is one (search `src/lib` for the SDK method). Otherwise copy
-`loadStaff()` in `src/lib/people.ts`: `safely(storio.method(ctx.tenantHost))`, then a normalizer from
+`loadStaff()` in `src/lib/people.ts`: `fromStorio(ctx, () => storio.method(ctx.tenantHost))`, then a normalizer from
 `src/lib/normalize.ts` when the live API differs from the SDK type, then
 `withDemoFallback(real, DEFAULT_DEMO_DATA.x, ctx.isStandalone)`. Add demo data in
 `src/data/defaultDemoData.ts`. Demo data must never show on a real school.
