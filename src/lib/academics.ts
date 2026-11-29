@@ -8,25 +8,25 @@ import {
 } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { normalizeClassRoutines } from './normalize';
 import type { TenantContext } from './tenant';
 
 /** Programs (primary, secondary...) and their classes. */
 export async function loadAcademicPrograms(ctx: TenantContext): Promise<StorioAcademicProgram[]> {
-  const real = await safely(storio.getAcademicPrograms(ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getAcademicPrograms(ctx.tenantHost));
   return withDemoFallback(real, DEFAULT_DEMO_DATA.academicPrograms, ctx.isStandalone);
 }
 
 /** Active class routines (timetables). */
 export async function loadClassRoutines(ctx: TenantContext): Promise<StorioClassRoutine[]> {
-  const real = normalizeClassRoutines(await safely(storio.getClassRoutines(ctx.tenantHost)));
+  const real = normalizeClassRoutines(await fromStorio(ctx, () => storio.getClassRoutines(ctx.tenantHost)));
   return withDemoFallback(real, DEFAULT_DEMO_DATA.classRoutines, ctx.isStandalone).filter((r) => r.is_active !== false);
 }
 
 /** Syllabus files per class and exam. */
 export async function loadSyllabuses(ctx: TenantContext): Promise<StorioSyllabus[]> {
-  const real = await safely(storio.getSyllabuses(ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getSyllabuses(ctx.tenantHost));
   return withDemoFallback(real, DEFAULT_DEMO_DATA.syllabuses, ctx.isStandalone).filter((s) => s.is_active !== false);
 }
 
@@ -35,7 +35,7 @@ export async function loadSyllabuses(ctx: TenantContext): Promise<StorioSyllabus
  * storio.getStudentStats({ year: 2026, program: 'Secondary' }, tenantHost).
  */
 export async function loadStudentStats(ctx: TenantContext): Promise<StorioStudentStatsResponse | null> {
-  const real = await safely(storio.getStudentStats({}, ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getStudentStats({}, ctx.tenantHost));
   const usable = real && Array.isArray(real.classes) && real.classes.length > 0 ? real : null;
   return withDemoRecord(usable, DEFAULT_DEMO_DATA.studentStats, ctx.isStandalone);
 }

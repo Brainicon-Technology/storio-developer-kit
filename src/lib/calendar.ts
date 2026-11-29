@@ -1,12 +1,12 @@
 import { storio, type StorioCalendarEvent } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import type { TenantContext } from './tenant';
 
 /** Academic calendar: holidays, exams, term dates (dashboard: Calendar). */
 export async function loadCalendarEvents(ctx: TenantContext): Promise<StorioCalendarEvent[]> {
-  const real = await safely(storio.getCalendarEvents(ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getCalendarEvents(ctx.tenantHost));
   const events = withDemoFallback(real, DEFAULT_DEMO_DATA.calendarEvents, ctx.isStandalone);
   return [...events].sort((a, b) => (a.start_date ?? '').localeCompare(b.start_date ?? ''));
 }
@@ -17,7 +17,7 @@ export async function loadCalendarEvents(ctx: TenantContext): Promise<StorioCale
  * numbers (0 = Sunday ... 6 = Saturday). Returned as day names in English ("Friday", "Saturday").
  */
 export async function loadWeekendDays(ctx: TenantContext): Promise<string[]> {
-  const real = await safely(storio.getCalendarSettings(ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getCalendarSettings(ctx.tenantHost));
   const settings = withDemoRecord(real, DEFAULT_DEMO_DATA.calendarSettings, ctx.isStandalone);
   const dayName = (n: number) => new Intl.DateTimeFormat('en', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + n)));
   return (settings?.weekend_days ?? '')

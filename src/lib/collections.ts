@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { storio, type StorioCollectionItem } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { byOrder, safely, withDemoFallback, withDemoRecord } from './data';
+import { byOrder, fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { mediaUrl } from './normalize';
 import type { TenantContext } from './tenant';
 
@@ -69,14 +69,14 @@ function toFacility(item: StorioCollectionItem<Record<string, unknown>> | null):
 
 /** The school's facilities, in the dashboard's order. Unpublished items never come from the public API. */
 export async function loadFacilities(ctx: TenantContext): Promise<Facility[]> {
-  const response = await safely(storio.getCollection<Record<string, unknown>>(FACILITIES, { pageSize: 100, tenantHost: ctx.tenantHost }));
+  const response = await fromStorio(ctx, () => storio.getCollection<Record<string, unknown>>(FACILITIES, { pageSize: 100, tenantHost: ctx.tenantHost }));
   const real = response?.results.map(toFacility).filter((item): item is Facility => item !== null) ?? null;
   return byOrder(withDemoFallback(real, DEFAULT_DEMO_DATA.facilities, ctx.isStandalone));
 }
 
 /** One facility by its id (a UUID). */
 export const loadFacility = cache(async function loadFacility(id: string, ctx: TenantContext): Promise<Facility | null> {
-  const real = toFacility(await safely(storio.getCollectionItem<Record<string, unknown>>(FACILITIES, id, { tenantHost: ctx.tenantHost })));
+  const real = toFacility(await fromStorio(ctx, () => storio.getCollectionItem<Record<string, unknown>>(FACILITIES, id, { tenantHost: ctx.tenantHost })));
   return withDemoRecord(real, DEFAULT_DEMO_DATA.facilities.find((item) => item.id === id), ctx.isStandalone);
 });
 

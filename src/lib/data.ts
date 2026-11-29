@@ -21,6 +21,19 @@ export function safely<T>(request: Promise<T>): Promise<T | null> {
   return request.catch(() => null);
 }
 
+/**
+ * Calls the SDK for a real school, never in Standalone Preview: there is no school to ask (no
+ * backend needed, no network errors in the terminal) and the loader shows demo data instead.
+ * A network or server error counts as "no data" (safely). Use it in every loader:
+ *
+ *   const real = normalizeStaff(await fromStorio(ctx, () => storio.getStaff(ctx.tenantHost)));
+ *   return withDemoFallback(real, DEFAULT_DEMO_DATA.staff, ctx.isStandalone);
+ */
+export function fromStorio<T>(ctx: { isStandalone: boolean }, call: () => Promise<T>): Promise<T | null> {
+  if (ctx.isStandalone) return Promise.resolve(null);
+  return safely(call());
+}
+
 /** Sorts records by their dashboard "order" field (records without one go first). */
 export function byOrder<T extends { order?: number }>(items: T[]): T[] {
   return [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));

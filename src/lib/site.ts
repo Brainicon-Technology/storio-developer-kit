@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { storio, type StorioNavigationItem, type StorioSettingsResponse } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { menuHref } from './routes';
 import type { TenantContext } from './tenant';
 import { themeFromConfig, type ThemeValues } from './theme';
@@ -45,10 +45,10 @@ export interface MenuLink {
  */
 export const loadLayout = cache(async function loadLayout(ctx: TenantContext): Promise<SiteLayout> {
   const fresh = { tenantHost: ctx.tenantHost, next: { revalidate: 0 } };
-  const layout = await safely(storio.getLayout(fresh));
+  const layout = await fromStorio(ctx, () => storio.getLayout(fresh));
   const [settings, customization, navigation] = layout
     ? [layout.settings, layout.customization, layout.navigation]
-    : await Promise.all([safely(storio.getSettings(fresh)), safely(storio.getCustomization(fresh)), safely(storio.getNavigation(fresh))]);
+    : await Promise.all([fromStorio(ctx, () => storio.getSettings(fresh)), fromStorio(ctx, () => storio.getCustomization(fresh)), fromStorio(ctx, () => storio.getNavigation(fresh))]);
 
   const hasSettings = !!settings && Object.keys(settings).length > 0;
   return {

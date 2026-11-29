@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { storio, type StorioEvent, type StorioEventCategory } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { listOf, normalizeEvent, normalizeEvents } from './normalize';
 import type { TenantContext } from './tenant';
 
@@ -15,7 +15,7 @@ import type { TenantContext } from './tenant';
  * - getEventDetail finds an event by its id only, so event URLs use the id (/events/24).
  */
 export const loadEvents = cache(async function loadEvents(ctx: TenantContext, category?: StorioEventCategory): Promise<StorioEvent[]> {
-  const real = normalizeEvents(await safely(storio.getEvents(category ? { categories: category.id, tenantHost: ctx.tenantHost } : ctx.tenantHost)));
+  const real = normalizeEvents(await fromStorio(ctx, () => storio.getEvents(category ? { categories: category.id, tenantHost: ctx.tenantHost } : ctx.tenantHost)));
   const demo = category ? DEFAULT_DEMO_DATA.events.filter((e) => e.categories_detail?.some((c) => c.id === category.id)) : DEFAULT_DEMO_DATA.events;
   const events = withDemoFallback(real, demo, ctx.isStandalone);
   return [...events].sort((a, b) => (a.start_date ?? '').localeCompare(b.start_date ?? ''));
@@ -23,7 +23,7 @@ export const loadEvents = cache(async function loadEvents(ctx: TenantContext, ca
 
 /** Event categories (getEventCategories, paginated in the API like getEvents) for the filter tabs. */
 export const loadEventCategories = cache(async function loadEventCategories(ctx: TenantContext): Promise<StorioEventCategory[]> {
-  const real = listOf(await safely(storio.getEventCategories(ctx.tenantHost))) as StorioEventCategory[] | null;
+  const real = listOf(await fromStorio(ctx, () => storio.getEventCategories(ctx.tenantHost))) as StorioEventCategory[] | null;
   return withDemoFallback(real, DEFAULT_DEMO_DATA.eventCategories, ctx.isStandalone);
 });
 
@@ -34,7 +34,7 @@ export const loadEvent = cache(async function loadEvent(idOrSlug: string, ctx: T
     const match = (await loadEvents(ctx)).find((e) => e.slug === idOrSlug);
     if (match) id = String(match.id);
   }
-  const real = /^\d+$/.test(id) ? normalizeEvent(await safely(storio.getEventDetail(id, ctx.tenantHost))) : null;
+  const real = /^\d+$/.test(id) ? normalizeEvent(await fromStorio(ctx, () => storio.getEventDetail(id, ctx.tenantHost))) : null;
   const demo = DEFAULT_DEMO_DATA.events.find((e) => String(e.id) === id || e.slug === idOrSlug);
   return withDemoRecord(real, demo, ctx.isStandalone);
 });

@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { storio, type StorioNotice } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { normalizeNotice, normalizeNotices } from './normalize';
 import type { TenantContext } from './tenant';
 
@@ -18,12 +18,12 @@ import type { TenantContext } from './tenant';
  */
 
 export const loadNotices = cache(async function loadNotices(ctx: TenantContext): Promise<StorioNotice[]> {
-  const real = normalizeNotices(await safely(storio.getNotices(ctx.tenantHost)));
+  const real = normalizeNotices(await fromStorio(ctx, () => storio.getNotices(ctx.tenantHost)));
   return withDemoFallback(real, DEFAULT_DEMO_DATA.notices, ctx.isStandalone);
 });
 
 export const loadNotice = cache(async function loadNotice(id: string, ctx: TenantContext): Promise<StorioNotice | null> {
-  const real = normalizeNotice(await safely(storio.getNoticeDetail(id, ctx.tenantHost)));
+  const real = normalizeNotice(await fromStorio(ctx, () => storio.getNoticeDetail(id, ctx.tenantHost)));
   const demo = DEFAULT_DEMO_DATA.notices.find((n) => String(n.id) === id);
   return withDemoRecord(real, demo, ctx.isStandalone);
 });
@@ -37,7 +37,7 @@ export async function searchNotices(query: string, ctx: TenantContext): Promise<
   const search = query.trim().slice(0, 100);
   if (!search) return loadNotices(ctx);
 
-  const found = normalizeNotices(await safely(storio.getNotices({ search, tenantHost: ctx.tenantHost })));
+  const found = normalizeNotices(await fromStorio(ctx, () => storio.getNotices({ search, tenantHost: ctx.tenantHost })));
   if (!ctx.isStandalone) return found ?? [];
 
   // Standalone Preview: search the demo notices the same way.

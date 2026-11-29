@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { storio, type StorioForm, type StorioFormElement } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoFallback, withDemoRecord } from './data';
+import { fromStorio, withDemoFallback, withDemoRecord } from './data';
 import { mediaUrl } from './normalize';
 import type { TenantContext } from './tenant';
 
@@ -25,12 +25,12 @@ const withHeaderImage = (form: StorioForm): StorioForm => ({
 });
 
 export async function loadForms(ctx: TenantContext): Promise<StorioForm[]> {
-  const real = (await safely(storio.getForms(ctx.tenantHost)))?.filter((f) => f.status === 'active').map(withHeaderImage) ?? null;
+  const real = (await fromStorio(ctx, () => storio.getForms(ctx.tenantHost)))?.filter((f) => f.status === 'active').map(withHeaderImage) ?? null;
   return withDemoFallback(real, DEFAULT_DEMO_DATA.forms, ctx.isStandalone);
 }
 
 export const loadForm = cache(async function loadForm(code: string, ctx: TenantContext): Promise<StorioForm | null> {
-  const real = await safely(storio.getForm(code, ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getForm(code, ctx.tenantHost));
   return withDemoRecord(real ? withHeaderImage(real) : null, DEFAULT_DEMO_DATA.forms.find((f) => f.code === code), ctx.isStandalone);
 });
 

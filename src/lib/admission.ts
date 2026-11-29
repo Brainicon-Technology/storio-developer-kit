@@ -1,7 +1,7 @@
 import { storio, type StorioAdmissionField, type StorioAdmissionFormConfig } from '@storio/template-sdk';
 
 import { DEFAULT_DEMO_DATA } from '@/data/defaultDemoData';
-import { safely, withDemoRecord } from './data';
+import { fromStorio, withDemoRecord } from './data';
 import type { TenantContext } from './tenant';
 
 /**
@@ -9,7 +9,7 @@ import type { TenantContext } from './tenant';
  * Returns null when the school has no active form: the page then shows "admissions closed".
  */
 export async function loadAdmissionFormConfig(ctx: TenantContext): Promise<StorioAdmissionFormConfig | null> {
-  const real = await safely(storio.getAdmissionFormConfig(ctx.tenantHost));
+  const real = await fromStorio(ctx, () => storio.getAdmissionFormConfig(ctx.tenantHost));
   const usable = real && real.is_active !== false && Array.isArray(real.fields) && real.fields.length > 0 ? real : null;
   return withDemoRecord(usable, DEFAULT_DEMO_DATA.admissionFormConfig, ctx.isStandalone);
 }
