@@ -75,18 +75,18 @@ Every SDK method (SDK 1.1.0) is used by at least one sample page, except `getCol
 | `/notices`, `/notices/[id]` | `notices`, `notice-detail` | `getNotices` (and `getNotices({ search })`), `getNoticeDetail` |
 | `/blogs`, `/blogs/[slug]` | `blogs`, `blog-detail` | `getBlogs({ category })`, `getBlogCategories`, `getBlogDetail` |
 | `/events`, `/events/[id]` | `events`, `event-detail` | `getEvents({ categories })`, `getEventCategories`, `getEventDetail` |
-| `/activities`, `/activities/[slug]` | `activities` | `getActivities({ category })`, `getActivityCategories`, `getActivityDetail` |
+| `/activities`, `/activities/[slug]`, `/activities/preview` | `activities`, `activity-detail` | `getActivities({ category })`, `getActivityCategories`, `getActivityDetail` |
 | `/staff` | `staff` | `getStaff` |
 | `/gallery` | `gallery` | `getGallery`, `getAlbums`, `getVideos` |
 | `/faq` | `faq` | `getFaqs` |
 | `/academics` | `academics` | `getAcademicPrograms`, `getClassRoutines`, `getSyllabuses`, `getStudentStats` |
 | `/results` | `results` | `getExamResults` |
 | `/calendar` | `calendar` | `getCalendarEvents`, `getCalendarSettings` |
-| `/careers`, `/careers/[slug]` | `careers` | `getCareers`, `getJobDetail` |
+| `/careers`, `/careers/[slug]`, `/careers/preview` | `careers`, `job-detail` | `getCareers`, `getJobDetail` |
 | `/board-notices` | `board-notices` | `getBoardNotices` |
 | `/admission` | `admission` | `getAdmissionFormConfig`, `sendAdmissionOTP`, `verifyAdmissionOTP`, `submitAdmissionApplication` |
 | `/citizen-charter` | `citizen-charter` | `getHotlines`, `getMpoInfo`, `getInformationService`, `getComplaintOfficer` |
-| `/forms`, `/forms/[code]` | `forms` | `getForms`, `getForm`, `uploadFormFile`, `submitFormResponse` |
+| `/forms`, `/forms/[code]`, `/forms/preview` | `forms`, `form-detail` | `getForms`, `getForm`, `uploadFormFile`, `submitFormResponse` |
 | `/page/[slug]` | (none: all school data) | `getPageBySlug` (HTML or page-builder blocks) |
 | `/sitemap.xml` | (none) | `getPages` |
 
@@ -301,7 +301,7 @@ Notices, blogs and events are the school's own records, loaded with the SDK. The
 
 - A detail page (`/notices/[id]`) is listed in `editorPages` with `"collection": "notice"` and `"parent": "<id>-notices"` (its list page). It may have sections for its fixed labels. It uses `useCollectionItem` so the unsaved title shows in the preview (see `NoticeDetailView.tsx`), and builds its metadata from the record.
 - Never wrap record bodies (rich text), dates, images or slugs.
-- **Detail pages of other data** (activities, jobs): the editor allows a `[slug]`/`[id]` editor page only for `notice`, `blog` and `event`. Such a route is not in `editorPages`; its fixed labels live in a `detail` section of its list page (`<CmsSection page="<id>-activities" sectionKey="detail">`), which admins edit from that list page. See `ActivityDetailView.tsx`.
+- **Detail pages of other data** (activities, jobs, forms): the editor allows a `[slug]`/`[id]` editor page only for `notice`, `blog` and `event`. Such a route is not in `editorPages` (it is in `OTHER_ROUTES`). Its fixed labels belong to an editor page on a **preview route**: `/activities/preview` is the editor page `<id>-activity-detail`, which renders the school's first activity in the detail layout. In the editor's page menu the admin picks "Activity detail" and edits the labels in place; every `/activities/<slug>` page reads the same page, so one edit changes them all. The record itself (title, photo, text) is school data, edited in the dashboard. Visitors who open a preview route are redirected to the list page (`editorPreviewOnly()` lets only the editor's `?cms_preview=1` iframe and Standalone through), it is `noindex` and left out of the sitemap. A record with the slug `preview` can't be opened. See `src/lib/preview.ts`, `ActivityDetailView.tsx`, `JobDetailView.tsx` and `FormView.tsx` (an editor-only panel for the messages shown after sending).
 
 ---
 

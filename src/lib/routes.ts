@@ -19,7 +19,10 @@ import manifest from '../../public/storio.template.json';
  * ============================================================================
  */
 
-/** Routes that are not editor pages ([slug] pages the editor does not support). */
+/**
+ * Routes that are not editor pages ([slug] pages the editor does not list). Their labels are edited on
+ * a preview route that is an editor page (/activities/preview...; see src/lib/preview.ts).
+ */
 const OTHER_ROUTES = ['/activities/[slug]', '/careers/[slug]', '/forms/[code]', '/page/[slug]'];
 
 /**

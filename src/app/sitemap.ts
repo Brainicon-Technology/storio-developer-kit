@@ -2,11 +2,12 @@ import type { MetadataRoute } from 'next';
 
 import manifest from '../../public/storio.template.json';
 import { loadCustomPages } from '@/lib/custom-pages';
+import { isPreviewRoute } from '@/lib/preview';
 import { resolveTenant } from '@/lib/tenant';
 
 /**
  * /sitemap.xml for the school's domain: every editor page of this template (routes without
- * [brackets]) plus the school's own custom pages.
+ * [brackets], without the editor-only preview routes) plus the school's own custom pages.
  *
  *   storio.getPages()  ->  StorioCustomPage[]   (loadCustomPages in src/lib/custom-pages.ts)
  *
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ctx = await resolveTenant();
   const base = ctx.isStandalone ? 'http://localhost:3000' : `https://${ctx.host}`;
 
-  const routes = manifest.editorPages.map((page) => page.route).filter((route) => !route.includes('['));
+  const routes = manifest.editorPages.map((page) => page.route).filter((route) => !route.includes('[') && !isPreviewRoute(route));
   const pages = await loadCustomPages(ctx);
 
   return [

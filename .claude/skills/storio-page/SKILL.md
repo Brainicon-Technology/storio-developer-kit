@@ -24,7 +24,7 @@ that breaks these rules cannot be published.
 | A. Static / content page | `/facilities`, `/about` | yes |
 | B. Page showing school data (SDK) | `/staff`, `/gallery` | yes |
 | C. Record detail of notice, blog or event | `/notices/[id]`, `/blogs/[slug]`, `/events/[id]` | yes, with `collection` + `parent` |
-| D. Any other `[slug]` / `[id]` page | `/activities/[slug]`, `/careers/[slug]` | **no**: its labels go in a `detail` section of its list page, and the route goes in `OTHER_ROUTES` in `src/lib/routes.ts` |
+| D. Any other `[slug]` / `[id]` page | `/activities/[slug]`, `/careers/[slug]`, `/forms/[code]` | **not the `[slug]` route** (it goes in `OTHER_ROUTES` in `src/lib/routes.ts`); its labels get their own editor page on a **preview route** (`/activities/preview`) |
 
 Copy from the sample pages (they pass every check): `AboutView.tsx` (static sections, lists, icons),
 `StaffView.tsx` and `HomeView.tsx` (school data, empty states), `NoticesView.tsx` / `BlogsView.tsx`
@@ -141,13 +141,26 @@ it renders.
 Tell the developer: the page key, its sections, whether it's in the header menu, and to test the
 pencils in the Storio dashboard editor after `storio publish`.
 
-## Type D: detail page that can't be an editor page
+## Type D: detail page the editor can't list (preview route)
 
-1. Add a `detail` section (its labels: `backText`, ...) to the **list page's** JSON and manifest entry.
-2. In the detail View: `const LIST_PAGE = '<id>-<list>';` and
-   `<CmsSection sectionKey="detail" title="<X> page labels" page={LIST_PAGE}>`.
-3. Add the route (`'/<list>/[slug]'`) to `OTHER_ROUTES` in `src/lib/routes.ts`.
-See `src/components/views/ActivityDetailView.tsx`.
+The editor lists a `[slug]` page only for notice, blog and event. For any other record, its labels
+live on an editor page whose route is a fixed **preview route** showing the school's first record.
+Copy the activity files (see `src/lib/preview.ts`):
+
+1. Content `src/content/<id>-<x>-detail.json`: a `detail` section (labels: `backText`, ...) and `seo`.
+2. Manifest: `{ "key": "<id>-<x>-detail", "title": "<X> detail", "route": "/<list>/preview",
+   "sections": [detail, seo] }`. No `collection`, no `parent`.
+3. Hook `use<X>DetailText.ts`. View: `const PAGE = '<id>-<x>-detail';`, one
+   `<CmsSection sectionKey="detail" page={PAGE}>`, the record prop may be `null` (show
+   `<EmptyInEditor>`). Copy `ActivityDetailView.tsx`.
+4. `src/app/(site)/<list>/preview/page.tsx`: copy `activities/preview/page.tsx`
+   (`editorPreviewOnly()`, `previewMetadata()`, loads the first record).
+5. `src/app/(site)/<list>/[slug]/page.tsx` renders the same View; its metadata spreads
+   `pageMetadata('<id>-<x>-detail')` under the record's title. Add `'/<list>/[slug]'` to
+   `OTHER_ROUTES` in `src/lib/routes.ts`.
+
+Texts a visitor sees only after an action (a form's success message) go in an editor-only panel
+(`useInEditor()`), so they get a pencil on the preview. See `FormView.tsx`.
 
 More detail: `docs/Storio_Editor_Template_Guide.md` (section 4: add a page, 5: naming rules,
 6: markup rules, 8: records, 8.1: school data).

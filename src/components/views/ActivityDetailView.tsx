@@ -10,32 +10,39 @@ import Link from 'next/link';
 import type { StorioActivityItem } from '@storio/template-sdk';
 import { CmsField, CmsSection } from '@/lib/storio-editor/site';
 
-import { useActivitiesText } from '@/components/cms/useActivitiesText';
+import { useActivityDetailText } from '@/components/cms/useActivityDetailText';
+import { EmptyInEditor } from '@/components/cms/EditorOnly';
 import { RichText } from '@/components/site/RichText';
 import { activityDate, activityImage, activitySummary } from '@/lib/activities';
 import { formatDate } from '@/lib/format';
 
 /**
- * One activity (getActivityDetail).
+ * One activity (getActivityDetail), at /activities/<slug> and at the preview route /activities/preview.
  *
- * The Storio editor allows a [slug] editor page only for notice, blog and event records, so this
- * route is not in "editorPages". Its few labels live in the "detail" section of the Activities list
- * page instead (page="...-activities", sectionKey="detail"), and admins edit them there.
- * Use the same pattern for any other detail page (careers, custom pages...).
+ * The Storio editor lists a [slug] page only for notice, blog and event records, so the labels
+ * belong to the editor page "...-activity-detail", whose route is /activities/preview (see
+ * src/lib/preview.ts). The admin edits them there, on the school's first activity; every
+ * /activities/<slug> page shows the same labels. activity is null only on the preview route when
+ * the school has no activity yet.
  */
-const LIST_PAGE = 'template-10-starter-activities';
+const PAGE = 'template-10-starter-activity-detail';
 
-export function ActivityDetailView({ activity }: { activity: StorioActivityItem }) {
-  const { detail } = useActivitiesText();
-  const image = activityImage(activity);
+export function ActivityDetailView({ activity }: { activity: StorioActivityItem | null }) {
+  const { detail } = useActivityDetailText();
+  const image = activity ? activityImage(activity) : '';
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
-      <CmsSection sectionKey="detail" title="Activity page labels" page={LIST_PAGE}>
+      <CmsSection sectionKey="detail" title="Activity page labels" page={PAGE}>
         <Link href="/activities" className="text-sm font-semibold text-brand">
           <CmsField path="backText" label="Back link">{detail.backText}</CmsField>
         </Link>
 
+        {!activity ? (
+          <div className="mt-6">
+            <EmptyInEditor source="Activities" />
+          </div>
+        ) : (
         <article className="mt-6 space-y-6">
           <h1 className="text-4xl font-extrabold tracking-tight">{activity.title}</h1>
           {activityDate(activity) && <p className="text-sm opacity-60">{formatDate(activityDate(activity))}</p>}
@@ -45,6 +52,7 @@ export function ActivityDetailView({ activity }: { activity: StorioActivityItem 
           )}
           <RichText html={activity.content || activitySummary(activity)} className="space-y-4 text-lg leading-relaxed" />
         </article>
+        )}
       </CmsSection>
     </main>
   );

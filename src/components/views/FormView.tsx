@@ -15,31 +15,41 @@ import type { StorioForm, StorioFormElement } from '@storio/template-sdk';
 import { CmsField, CmsSection } from '@/lib/storio-editor/site';
 
 import { submitForm, type FormSubmitState } from '@/app/(site)/forms/actions';
-import { useFormsText } from '@/components/cms/useFormsText';
+import { useFormDetailText } from '@/components/cms/useFormDetailText';
+import { EmptyInEditor, useInEditor } from '@/components/cms/EditorOnly';
 
 /**
  * One Dynamic Form Builder form at /forms/<code>.
  *
  * Its fields (labels, placeholders, help texts, options) are the school's data: they come from
  * the form itself and get no pencil. The template's own texts (back link, button, messages) live
- * in the "detail" section of the Online forms page (/forms cannot have a [code] editor page).
+ * in the editor page "...-form-detail", whose route is the preview route /forms/preview (the
+ * editor lists [code] pages only for notice, blog and event; see src/lib/preview.ts). In the editor,
+ * a panel also shows the messages a visitor sees only after sending, so they get a pencil too.
+ * form is null only on the preview route when the school has no open form yet.
  */
-const LIST_PAGE = 'template-10-starter-forms';
+const PAGE = 'template-10-starter-form-detail';
 const initialState: FormSubmitState = { status: 'idle' };
 const field = 'mt-1 w-full rounded-lg border border-black/20 bg-page px-3 py-2';
 
-export function FormView({ form }: { form: StorioForm }) {
-  const { detail } = useFormsText();
-  const [state, formAction, pending] = useActionState(submitForm.bind(null, form.code), initialState);
+export function FormView({ form }: { form: StorioForm | null }) {
+  const { detail } = useFormDetailText();
+  const inEditor = useInEditor();
+  const [state, formAction, pending] = useActionState(submitForm.bind(null, form?.code ?? ''), initialState);
   const missing = new Set(state.missing ?? []);
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <CmsSection sectionKey="detail" title="Form page labels" page={LIST_PAGE}>
+      <CmsSection sectionKey="detail" title="Form page labels" page={PAGE}>
         <Link href="/forms" className="text-sm font-semibold text-brand">
           <CmsField path="backText" label="Back link">{detail.backText}</CmsField>
         </Link>
 
+        {!form ? (
+          <div className="mt-6">
+            <EmptyInEditor source="Dynamic Form Builder" />
+          </div>
+        ) : (
         <article className="mt-6 space-y-6">
           {form.header_image_data?.file_url && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -76,6 +86,16 @@ export function FormView({ form }: { form: StorioForm }) {
             </form>
           )}
         </article>
+        )}
+
+        {inEditor && (
+          <ul className="mt-10 space-y-2 rounded-2xl border border-dashed border-black/20 p-5 text-sm">
+            <li><CmsField path="successText" label="Success text">{detail.successText}</CmsField></li>
+            <li><CmsField path="missingText" label="Missing fields text">{detail.missingText}</CmsField></li>
+            <li><CmsField path="errorText" label="Error text">{detail.errorText}</CmsField></li>
+            <li><CmsField path="sendingText" label="Sending text">{detail.sendingText}</CmsField></li>
+          </ul>
+        )}
       </CmsSection>
     </main>
   );

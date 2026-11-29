@@ -451,10 +451,6 @@
           "label": "Intro"
         },
         {
-          "key": "detail",
-          "label": "Form page labels"
-        },
-        {
           "key": "seo",
           "label": "SEO"
         }
@@ -466,6 +462,33 @@
           "openText": "Open the form",
           "emptyText": "There are no open forms right now."
         },
+        "seo": {
+          "title": "Online forms",
+          "description": "Applications and requests you can send to the school online.",
+          "keywords": [
+            "forms",
+            "online application",
+            "registration"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-10-starter-form-detail",
+      "title": "Form detail",
+      "route": "/forms/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Form page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
         "detail": {
           "backText": "Back to all forms",
           "requiredText": "Required",
@@ -477,12 +500,10 @@
           "selectPlaceholder": "Choose..."
         },
         "seo": {
-          "title": "Online forms",
-          "description": "Applications and requests you can send to the school online.",
+          "title": "Online form",
+          "description": "An online form of Storio Model Academy.",
           "keywords": [
-            "forms",
-            "online application",
-            "registration"
+            "forms"
           ],
           "ogImage": ""
         }
@@ -702,10 +723,6 @@
           "label": "Activities"
         },
         {
-          "key": "detail",
-          "label": "Activity page labels"
-        },
-        {
           "key": "seo",
           "label": "SEO"
         }
@@ -718,9 +735,6 @@
           "emptyText": "No activities listed yet.",
           "allText": "All"
         },
-        "detail": {
-          "backText": "Back to all activities"
-        },
         "seo": {
           "title": "Activities",
           "description": "Sports, clubs and co-curricular activities at Storio Model Academy.",
@@ -728,6 +742,35 @@
             "activities",
             "clubs",
             "sports"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-10-starter-activity-detail",
+      "title": "Activity detail",
+      "route": "/activities/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Activity page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all activities"
+        },
+        "seo": {
+          "title": "Activity",
+          "description": "Clubs, sports and activities at Storio Model Academy.",
+          "keywords": [
+            "activities",
+            "clubs"
           ],
           "ogImage": ""
         }
@@ -999,10 +1042,6 @@
           "label": "Careers"
         },
         {
-          "key": "detail",
-          "label": "Job page labels"
-        },
-        {
           "key": "seo",
           "label": "SEO"
         }
@@ -1017,11 +1056,6 @@
           "detailsText": "View job",
           "emptyText": "There are no open positions right now."
         },
-        "detail": {
-          "backText": "Back to all jobs",
-          "applyText": "Apply now",
-          "attachmentsTitle": "Documents"
-        },
         "seo": {
           "title": "Careers",
           "description": "Job openings at Storio Model Academy.",
@@ -1029,6 +1063,37 @@
             "careers",
             "jobs",
             "teaching jobs"
+          ],
+          "ogImage": ""
+        }
+      }
+    },
+    {
+      "key": "template-10-starter-job-detail",
+      "title": "Job detail",
+      "route": "/careers/preview",
+      "sections": [
+        {
+          "key": "detail",
+          "label": "Job page labels"
+        },
+        {
+          "key": "seo",
+          "label": "SEO"
+        }
+      ],
+      "defaults": {
+        "detail": {
+          "backText": "Back to all jobs",
+          "applyText": "Apply now",
+          "attachmentsTitle": "Documents"
+        },
+        "seo": {
+          "title": "Job opening",
+          "description": "A job opening at Storio Model Academy.",
+          "keywords": [
+            "careers",
+            "jobs"
           ],
           "ogImage": ""
         }

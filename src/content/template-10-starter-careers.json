@@ -8,11 +8,6 @@
     "detailsText": "View job",
     "emptyText": "There are no open positions right now."
   },
-  "detail": {
-    "backText": "Back to all jobs",
-    "applyText": "Apply now",
-    "attachmentsTitle": "Documents"
-  },
   "seo": {
     "title": "Careers",
     "description": "Job openings at Storio Model Academy.",

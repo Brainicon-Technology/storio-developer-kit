@@ -31,8 +31,9 @@ must always agree.
    - no `any`, no demo-data imports.
 6. Server page: `src/app/(site)/<route>/page.tsx` with `generateMetadata()` returning
    `pageMetadata('<id>-<name>')`, and data from loaders in `src/lib` (`safely` → normalizer → `withDemoFallback`).
-7. `[slug]` pages other than notice/blog/event can't be editor pages: put their labels in a `detail`
-   section of the list page and add the route to `OTHER_ROUTES` in `src/lib/routes.ts`.
+7. `[slug]` pages other than notice/blog/event can't be editor pages: add the route to `OTHER_ROUTES`
+   in `src/lib/routes.ts`, and put their labels on an editor page with a preview route
+   (`/activities/preview`, see `src/lib/preview.ts` and the skill's type D).
 
 ## Before finishing
 
