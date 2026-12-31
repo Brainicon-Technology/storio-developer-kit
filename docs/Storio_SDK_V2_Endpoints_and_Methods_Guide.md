@@ -1,6 +1,6 @@
 # Storio Template SDK (v2) — Comprehensive Developer API & Data Reference Manual
 
-> **Last Updated:** November 26, 2026 | **SDK Version:** `@storio/template-sdk@1.1.0` | **Platform:** Storio CMS v2
+> **Last Updated:** December 31, 2026 | **SDK Version:** `@storio/template-sdk@1.0.1` | **Platform:** Storio CMS v2
 
 Welcome 3rd-party template developers!
 
@@ -15,7 +15,7 @@ This is the **complete, official API and Data Payload reference manual** for `@s
   - [Key SDK Capabilities](#key-sdk-capabilities)
   - [Fetching Live Database Data with Storio CLI](#fetching-live-database-data-with-storio-cli)
   - [Mandatory Rules for Template Developers](#mandatory-rules-for-template-developers)
-- [2. Complete SDK Method & Endpoint Index (58 Methods)](#2-complete-sdk-method--endpoint-index-58-methods)
+- [2. Complete SDK Method & Endpoint Index (55 Active Methods)](#2-complete-sdk-method--endpoint-index-55-active-methods)
 - [3. Detailed Method & Data Payload Reference](#3-detailed-method--data-payload-reference)
   - [Section 1: Site Identity, Layout, Profile & Feature Cards (Methods 1–6)](#section-1-site-identity-layout-profile--feature-cards)
   - [Section 2: Hero Carousel Banners (Method 7)](#section-2-hero-carousel-banners)
@@ -26,14 +26,14 @@ This is the **complete, official API and Data Payload reference manual** for `@s
   - [Section 7: School Activities, Events & Categories (Methods 17–22)](#section-7-school-activities-events--categories)
   - [Section 8: Dynamic CMS Custom Builder Pages (Methods 23–24)](#section-8-dynamic-cms-custom-builder-pages)
   - [Section 9: Social Proof, Leadership & Promotions (Methods 25–29)](#section-9-social-proof-leadership--promotions)
-  - [Section 10: Quick Links, FAQs, Videos, Calendar & Exam Results (Methods 30–35)](#section-10-quick-links-faqs-videos-calendar--exam-results)
-  - [Section 11: Careers & Recruitment (Methods 36–37)](#section-11-careers--recruitment)
-  - [Section 12: National Education Board Notice Sync (Method 38)](#section-12-national-education-board-notice-sync)
-  - [Section 13: Online Admission Portal & Contact Form (Methods 39–43)](#section-13-online-admission-portal--contact-form)
-  - [Section 14: Dynamic Form Builder (Methods 44–47)](#section-14-dynamic-form-builder)
-  - [Section 15: Academics (Methods 48–51)](#section-15-academics)
-  - [Section 16: Citizen Charter & Institutional Compliance (Methods 52–55)](#section-16-citizen-charter--institutional-compliance)
-  - [Section 17: Dynamic Custom Collections & Core Fetcher (Methods 56–58)](#section-17-dynamic-custom-collections--core-fetcher)
+  - [Section 10: Quick Links, FAQs, Videos, Social Highlights, Calendar & Exam Results (Methods 30–36)](#section-10-quick-links-faqs-videos-social-highlights-calendar--exam-results)
+  - [Section 11: Careers & Recruitment (Methods 37–38)](#section-11-careers--recruitment)
+  - [Section 12: National Education Board Notice Sync (Method 39)](#section-12-national-education-board-notice-sync)
+  - [Section 13: Centralized Admission Routes & Contact Form (Method 40)](#section-13-centralized-admission-routes--contact-form)
+  - [Section 14: Dynamic Form Builder (Methods 41–44)](#section-14-dynamic-form-builder)
+  - [Section 15: Academics (Methods 45–48)](#section-15-academics)
+  - [Section 16: Citizen Charter & Institutional Compliance (Methods 49–52)](#section-16-citizen-charter--institutional-compliance)
+  - [Section 17: Dynamic Custom Collections & Core Fetcher (Methods 53–55)](#section-17-dynamic-custom-collections--core-fetcher)
 - [4. Complete TypeScript Type Definitions](#4-complete-typescript-type-definitions)
 - [5. Architectural Best Practices, Caching & Error Handling](#5-architectural-best-practices-caching--error-handling)
 - [6. Next.js App Router Implementation Guide & Examples](#6-nextjs-app-router-implementation-guide--examples)
@@ -62,7 +62,7 @@ import { storio, StorioLayoutResponse, StorioNotice, StorioBlogPost } from '@sto
 - **Environment-Aware Routing:** In browser production, routes requests to `window.location.origin` so `/api/*` goes through the Storio gateway; on the server, uses `BACKEND_INTERNAL_URL` / `NEXT_PUBLIC_API_URL` / `http://127.0.0.1:8000`.
 - **Edge & Next.js ISR/SSR Ready:** Built on native web `fetch`, defaulting `GET` requests to `{ next: { revalidate: 60 } }` (customizable per call via `StorioFetchOptions`).
 - **Error Handling Control:** Returns `null` cleanly by default on HTTP/network errors, or throws a typed `StorioAPIError` when `{ throwOnError: true }` is passed.
-- **Complete Coverage:** 58 public methods covering layout, theme customization, navigation, notices, blogs, activities, events, pages, dynamic forms, admissions, academics, compliance, and custom collections.
+- **Complete Coverage:** 55 active template methods (plus 4 deprecated legacy admission methods retained for backward compatibility = 59 total exports in `@storio/template-sdk@1.0.1`).
 
 ---
 
@@ -114,7 +114,7 @@ export function unwrapList<T>(res: T[] | { results?: T[] } | null | undefined): 
 
 #### Rule 3: Passing Filter Parameters + Fetch Options
 
-Filterable list methods (`getNotices`, `getBlogs`, `getActivities`, `getCareers`, `getEvents`, `getExamResults`) support all three calling styles for full backward compatibility:
+Filterable list methods (`getNotices`, `getBlogs`, `getActivities`, `getCareers`, `getEvents`, `getExamResults`, `getSocialHighlights`) support all three calling styles for full backward compatibility:
 
 ```typescript
 // 1. No filters, host string
@@ -127,9 +127,18 @@ await storio.getNotices({ search: 'exam', status: 'published' }, { tenantHost: '
 await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: { revalidate: 0 } });
 ```
 
+#### Rule 4: Required Central Portal Links
+
+Online admissions and authentication are centrally hosted by Storio CMS. Templates **must** link to these exact relative routes (and must **not** re-implement admission forms or OTP flows inside the template):
+
+- `/apply`
+- `/admission-circular`
+- `/admission-portal` *(note the hyphen)*
+- `/login`
+
 ---
 
-## 2. Complete SDK Method & Endpoint Index (58 Methods)
+## 2. Complete SDK Method & Endpoint Index (55 Active Methods)
 
 | # | SDK Method Signature | HTTP | Endpoint Path | Query Parameters / Body | Return Type |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -165,32 +174,31 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 | 30 | `storio.getImportantLinks(hostOrOpts?)` | `GET` | `/api/v2/template/important-links/` | None | `Promise<StorioImportantLink[] \| null>` |
 | 31 | `storio.getFaqs(hostOrOpts?)` | `GET` | `/api/v2/template/faqs/` | None | `Promise<StorioFaq[] \| null>` |
 | 32 | `storio.getVideos(hostOrOpts?)` | `GET` | `/api/v2/template/reels/` | None | `Promise<StorioVideoItem[] \| null>` |
-| 33 | `storio.getCalendarEvents(hostOrOpts?)` | `GET` | `/api/v2/template/calendar/` | None | `Promise<StorioCalendarEvent[] \| null>` |
-| 34 | `storio.getCalendarSettings(hostOrOpts?)` | `GET` | `/api/calendar/settings/` | None | `Promise<StorioCalendarSetting \| null>` |
-| 35 | `storio.getExamResults(paramsOrOpts?, opts?)` | `GET` | `/api/v2/template/exam-results/` | `exam_type` | `Promise<StorioExamResult[] \| null>` |
-| 36 | `storio.getCareers(paramsOrOpts?, opts?)` | `GET` | `/api/v2/template/careers/jobs/` | `location` | `Promise<StorioCareer[] \| null>` |
-| 37 | `storio.getJobDetail(slug, hostOrOpts?)` | `GET` | `/api/v2/template/careers/jobs/${slug}/` | None | `Promise<StorioCareer \| null>` |
-| 38 | `storio.getBoardNotices(hostOrOpts?)` | `GET` | `/api/v2/template/board-notices/` | None | `Promise<StorioBoardNotice[] \| null>` |
-| 39 | `storio.getAdmissionFormConfig(hostOrOpts?)` | `GET` | `/api/v2/template/admission/form-config/current/` | None | `Promise<StorioAdmissionFormConfig \| null>` |
-| 40 | `storio.sendAdmissionOTP(email, phone?, opts?)` | `POST` | `/api/v2/template/admission/send-otp/` | Body: `{ email, phone? }` | `Promise<StorioAdmissionOTPResponse \| null>` |
-| 41 | `storio.verifyAdmissionOTP(email, otp, opts?)` | `POST` | `/api/v2/template/admission/verify-otp/` | Body: `{ email, otp_code }` | `Promise<StorioAdmissionOTPResponse \| null>` |
-| 42 | `storio.submitAdmissionApplication(data, otp, opts?)` | `POST` | `/api/v2/template/admission/applications/` | Body: `{ form_data, otp_code }` | `Promise<StorioAdmissionApplicationResponse \| null>` |
-| 43 | `storio.submitContactMessage(data, hostOrOpts?)` | `POST` | `/api/v2/template/contact/` | Body: `{ name, email, mobile, subject, message, recaptcha_token? }` | `Promise<StorioContactFormResponse \| null>` |
-| 44 | `storio.getForms(hostOrOpts?)` | `GET` | `/api/v2/template/forms/` | None | `Promise<StorioForm[] \| null>` |
-| 45 | `storio.getForm(code, hostOrOpts?)` | `GET` | `/api/v2/template/forms/${code}/` | None *(defaults `revalidate: 0`)* | `Promise<StorioForm \| null>` |
-| 46 | `storio.uploadFormFile(code, file, fieldId?, opts?)` | `POST` | `/api/v2/template/forms/${code}/upload/` | `multipart/form-data` (`file`, `field_id?`) | `Promise<StorioFormUploadResponse \| null>` |
-| 47 | `storio.submitFormResponse(payload, hostOrOpts?)` | `POST` | `/api/v2/template/forms/submit/` | Body: `{ form, answers }` | `Promise<StorioFormSubmitResponse \| null>` |
-| 48 | `storio.getClassRoutines(hostOrOpts?)` | `GET` | `/api/v2/template/academic/class-routines/` | None | `Promise<StorioClassRoutine[] \| null>` |
-| 49 | `storio.getSyllabuses(hostOrOpts?)` | `GET` | `/api/v2/template/academic/syllabuses/` | None | `Promise<StorioSyllabus[] \| null>` |
-| 50 | `storio.getStudentStats(params?, hostOrOpts?)` | `GET` | `/api/v2/template/student-stats/` | `year`, `program` | `Promise<StorioStudentStatsResponse \| null>` |
-| 51 | `storio.getAcademicPrograms(hostOrOpts?)` | `GET` | `/api/v2/template/academic/programs/` | None | `Promise<StorioAcademicProgram[]>` |
-| 52 | `storio.getMpoInfo(hostOrOpts?)` | `GET` | `/api/v2/template/mpo-info/` | None | `Promise<StorioMpoInfo \| null>` |
-| 53 | `storio.getInformationService(hostOrOpts?)` | `GET` | `/api/v2/template/information-service/` | None | `Promise<StorioInformationService \| null>` |
-| 54 | `storio.getComplaintOfficer(hostOrOpts?)` | `GET` | `/api/v2/template/complaint-officer/` | None | `Promise<StorioComplaintOfficer \| null>` |
-| 55 | `storio.getHotlines(hostOrOpts?)` | `GET` | `/api/v2/template/hotlines/` | None | `Promise<StorioHotline[] \| null>` |
-| 56 | `storio.getCollection<T>(slug, options?)` | `GET` | `/api/v2/collections/${slug}/` | `page`, `pageSize`, `sortBy`, `expand` | `Promise<StorioCollectionResponse<T> \| null>` |
-| 57 | `storio.getCollectionItem<T>(slug, itemId, opts?)` | `GET` | `/api/v2/collections/${slug}/${itemId}/` | `expand` | `Promise<StorioCollectionItem<T> \| null>` |
-| 58 | `storio.apiFetch<T>(endpoint, options?)` | `ANY` | `*` | Custom `StorioFetchOptions` | `Promise<T \| null>` |
+| 33 | `storio.getSocialHighlights(paramsOrOpts?, opts?)` | `GET` | `/api/v2/template/social-highlights/` | `type`, `featured`, `page`, `page_size`, `limit` | `Promise<StorioSocialHighlightsResponse \| null>` |
+| 34 | `storio.getCalendarEvents(hostOrOpts?)` | `GET` | `/api/v2/template/calendar/` | None | `Promise<StorioCalendarEvent[] \| null>` |
+| 35 | `storio.getCalendarSettings(hostOrOpts?)` | `GET` | `/api/calendar/settings/` | None | `Promise<StorioCalendarSetting \| null>` |
+| 36 | `storio.getExamResults(paramsOrOpts?, opts?)` | `GET` | `/api/v2/template/exam-results/` | `exam_type` | `Promise<StorioExamResult[] \| null>` |
+| 37 | `storio.getCareers(paramsOrOpts?, opts?)` | `GET` | `/api/v2/template/careers/jobs/` | `location` | `Promise<StorioCareer[] \| null>` |
+| 38 | `storio.getJobDetail(slug, hostOrOpts?)` | `GET` | `/api/v2/template/careers/jobs/${slug}/` | None | `Promise<StorioCareer \| null>` |
+| 39 | `storio.getBoardNotices(hostOrOpts?)` | `GET` | `/api/v2/template/board-notices/` | None | `Promise<StorioBoardNotice[] \| null>` |
+| 40 | `storio.submitContactMessage(data, hostOrOpts?)` | `POST` | `/api/v2/template/contact/` | Body: `{ name, email, mobile, subject, message, recaptcha_token? }` | `Promise<StorioContactFormResponse \| null>` |
+| 41 | `storio.getForms(hostOrOpts?)` | `GET` | `/api/v2/template/forms/` | None | `Promise<StorioForm[] \| null>` |
+| 42 | `storio.getForm(code, hostOrOpts?)` | `GET` | `/api/v2/template/forms/${code}/` | None *(defaults `revalidate: 0`)* | `Promise<StorioForm \| null>` |
+| 43 | `storio.uploadFormFile(code, file, fieldId?, opts?)` | `POST` | `/api/v2/template/forms/${code}/upload/` | `multipart/form-data` (`file`, `field_id?`) | `Promise<StorioFormUploadResponse \| null>` |
+| 44 | `storio.submitFormResponse(payload, hostOrOpts?)` | `POST` | `/api/v2/template/forms/submit/` | Body: `{ form, answers }` | `Promise<StorioFormSubmitResponse \| null>` |
+| 45 | `storio.getClassRoutines(hostOrOpts?)` | `GET` | `/api/v2/template/academic/class-routines/` | None *(backend also accepts `class_name`, `section`, `shift`, `year`)* | `Promise<StorioClassRoutine[] \| null>` |
+| 46 | `storio.getSyllabuses(hostOrOpts?)` | `GET` | `/api/v2/template/academic/syllabuses/` | None *(backend also accepts `class_name`, `exam_type`, `year`)* | `Promise<StorioSyllabus[] \| null>` |
+| 47 | `storio.getStudentStats(params?, hostOrOpts?)` | `GET` | `/api/v2/template/student-stats/` | `year`, `program` *(alias: `/api/v2/template/students/`)* | `Promise<StorioStudentStatsResponse \| null>` |
+| 48 | `storio.getAcademicPrograms(hostOrOpts?)` | `GET` | `/api/v2/template/academic/programs/` | None | `Promise<StorioAcademicProgram[]>` |
+| 49 | `storio.getMpoInfo(hostOrOpts?)` | `GET` | `/api/v2/template/mpo-info/` | None | `Promise<StorioMpoInfo \| null>` |
+| 50 | `storio.getInformationService(hostOrOpts?)` | `GET` | `/api/v2/template/information-service/` | None | `Promise<StorioInformationService \| null>` |
+| 51 | `storio.getComplaintOfficer(hostOrOpts?)` | `GET` | `/api/v2/template/complaint-officer/` | None | `Promise<StorioComplaintOfficer \| null>` |
+| 52 | `storio.getHotlines(hostOrOpts?)` | `GET` | `/api/v2/template/hotlines/` | None *(backend also accepts `category`)* | `Promise<StorioHotline[] \| null>` |
+| 53 | `storio.getCollection<T>(slug, options?)` | `GET` | `/api/v2/collections/${slug}/` | `page`, `pageSize`, `sortBy`, `expand` | `Promise<StorioCollectionResponse<T> \| null>` |
+| 54 | `storio.getCollectionItem<T>(slug, itemId, opts?)` | `GET` | `/api/v2/collections/${slug}/${itemId}/` | `expand` | `Promise<StorioCollectionItem<T> \| null>` |
+| 55 | `storio.apiFetch<T>(endpoint, options?)` | `ANY` | `*` | Custom `StorioFetchOptions` | `Promise<T \| null>` |
+
+> *Note:* Four deprecated admission methods (`getAdmissionFormConfig`, `sendAdmissionOTP`, `verifyAdmissionOTP`, `submitAdmissionApplication`) remain in `@storio/template-sdk` for backward compatibility only (59 total exports). New templates must **not** call them — link to `/apply`, `/admission-circular`, and `/admission-portal` instead (see [Section 13](#section-13-centralized-admission-routes--contact-form)).
 
 ---
 
@@ -308,6 +316,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 - **Endpoint:** `GET /api/v2/template/institution-profile/`
 - **Method Signature:** `storio.getInstitutionProfile(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioInstitutionProfile | null>`
 - **Description:** Returns institutional profile metadata (EIIN, school code, shift, location hierarchy, mission, vision, metrics, and board recognition details).
+- **Field Note:** `recognition_documents[]` returns both `name` and `title` with the same value alongside `file_id` and `file_url`. `academic_recognition[]` returns `title`, `year`, and `description`. *(SDK interfaces `AcademicRecognition` and `RecognitionDocument` in `1.0.1` still list older fields.)*
 - **Verified JSON Response Shape:**
   ```json
   {
@@ -343,10 +352,19 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
     "education_board": "Dhaka",
     "recognition_levels": ["Junior Secondary", "Secondary", "Higher Secondary"],
     "academic_recognition": [
-      { "id": 1, "level": "Secondary", "recognition_type": "Permanent", "valid_until": "2030-12-31", "order_number": "GOV-2026-101" }
+      {
+        "title": "Recognised for Higher Secondary",
+        "year": "2018",
+        "description": "Approved by the Dhaka board."
+      }
     ],
     "recognition_documents": [
-      { "id": 1, "title": "Recognition Certificate", "file_url": "/media/uploads/recognition.pdf", "issue_date": "2024-06-15" }
+      {
+        "name": "Secondary Recognition Renewal Letter",
+        "title": "Secondary Recognition Renewal Letter",
+        "file_id": 12,
+        "file_url": "/media/uploads/recognition/sec_2024.pdf"
+      }
     ],
     "created_at": "2026-01-10T09:00:00Z",
     "updated_at": "2026-11-20T12:00:00Z"
@@ -374,6 +392,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
         "image": 12,
         "image_url": "/media/uploads/ict_lab.webp",
         "order": 0,
+        "is_active": true,
         "created_at": "2026-08-01T10:00:00Z",
         "updated_at": "2026-08-01T10:00:00Z"
       }
@@ -398,7 +417,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
       "heading": "Admissions Open 2026",
       "subheading": "Discover a future-ready curriculum built for holistic growth.",
       "buttonText": "Apply Now",
-      "buttonLink": "/admission",
+      "buttonLink": "/apply",
       "bgType": "image",
       "bgImage": 36,
       "bgImage_data": {
@@ -572,8 +591,8 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 #### 13. `storio.getStaff(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/staff/`
 - **Method Signature:** `storio.getStaff(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioStaffMember[] | null>`
-- **Description:** Returns the teachers and administrative staff directory ordered by `order`.
-- **Field Note:** Live responses use `role`, `department_name`, `department_id`, `phone`, and `profile_pic_data.file_url`.
+- **Description:** Returns staff members shown on the website (`active` and `on_leave`), in the order the school set. Inactive and retired staff are excluded.
+- **Field Note:** Live responses use `role`, `department_name`, `department_id`, `phone`, and `profile_pic_data.file_url`. A `bio` containing `;;` holds the qualification before the first `;;` and the biography after it.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -607,7 +626,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 #### 14. `storio.getTeam(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/team/`
 - **Method Signature:** `storio.getTeam(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioTeamMember[] | null>`
-- **Description:** Returns visible governing body, board of trustees, and committee members.
+- **Description:** Returns published members of visible sections, in the order the school set. `designation` is the job title under the name, `role` is optional responsibility text, and `experience` is the bio.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -615,7 +634,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
       "id": 1,
       "fullname": "Dr. Robert Smith",
       "designation": "Chairman, Governing Body",
-      "role": "Chairman",
+      "role": "Leads the board and its meetings",
       "experience": "25 years in academic leadership.",
       "section": 1,
       "section_name": "Governing Body",
@@ -949,7 +968,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 #### 25. `storio.getTestimonials(tenantHostOrOptions?)` *(Strongly Typed)*
 - **Endpoint:** `GET /api/v2/template/testimonials/`
 - **Method Signature:** `storio.getTestimonials(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioTestimonial[] | null>`
-- **Description:** Returns published parent, student, and alumni testimonials ordered by `order`.
+- **Description:** Returns active testimonials in the order the admin set. `organization` and `photo_data` can be `null`; `photo` is the media ID and the image URL is `photo_data.file_url`.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -967,8 +986,8 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
         "alt_text": "Sarah Ahmed",
         "file_type": "image"
       },
-      "status": "published",
-      "order": 1,
+      "status": "active",
+      "order": 0,
       "create_date": "2026-07-10T10:00:00Z",
       "update_date": "2026-07-10T10:00:00Z"
     }
@@ -978,7 +997,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 #### 26. `storio.getLeadershipMessages(tenantHostOrOptions?)` *(Strongly Typed)*
 - **Endpoint:** `GET /api/v2/template/leadership-messages/`
 - **Method Signature:** `storio.getLeadershipMessages(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioLeadershipMessage[] | null>`
-- **Description:** Returns published speeches and welcome messages from the Principal, Chairman, or Founder.
+- **Description:** Returns published leadership messages in the order the admin set. `message` is HTML. `image_data` and `signature_data` are `null` when absent.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -996,13 +1015,8 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
         "alt_text": "Principal portrait",
         "file_type": "image"
       },
-      "signature": 38,
-      "signature_data": {
-        "id": 38,
-        "file_url": "/media/uploads/principal_sig.png",
-        "alt_text": "Signature",
-        "file_type": "image"
-      },
+      "signature": null,
+      "signature_data": null,
       "status": "published",
       "display_order": 1,
       "create_date": "2026-07-11T09:00:00Z",
@@ -1034,7 +1048,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
       "promotion_type": "banner",
       "target_audience": "all",
       "cta_label": "Apply Now",
-      "cta_url": "/admission",
+      "cta_url": "/apply",
       "cta_is_external": false,
       "status": "published",
       "start_date": "2026-01-01",
@@ -1069,12 +1083,12 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ---
 
-### Section 10: Quick Links, FAQs, Videos, Calendar & Exam Results
+### Section 10: Quick Links, FAQs, Videos, Social Highlights, Calendar & Exam Results
 
 #### 30. `storio.getImportantLinks(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/important-links/`
 - **Method Signature:** `storio.getImportantLinks(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioImportantLink[] | null>`
-- **Description:** Returns ordered institutional and external portal quick links.
+- **Description:** Returns ordered active institutional and external portal quick links. Drafts are excluded.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -1107,6 +1121,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 - **Endpoint:** `GET /api/v2/template/reels/`
 - **Method Signature:** `storio.getVideos(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioVideoItem[] | null>`
 - **Description:** Returns active campus video reels and embeds.
+- **Player Link Note:** Facebook (`/plugins/video.php`), YouTube (`/embed/<id>`), Vimeo, TikTok, and Instagram links are stored as player URLs ready for an `<iframe>` (older rows may hold a normal link). Uploaded files (`custom`) play with `<video>`.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -1116,7 +1131,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
       "description": "Guided tour of our science labs and library.",
       "reel_type": "video",
       "platform": "youtube",
-      "url": "https://www.youtube.com/watch?v=example123",
+      "url": "https://www.youtube.com/embed/example123",
       "thumbnail_url": "/media/uploads/tour_thumb.webp",
       "views_count": 240,
       "likes_count": 32,
@@ -1125,7 +1140,60 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   ]
   ```
 
-#### 33. `storio.getCalendarEvents(tenantHostOrOptions?)`
+#### 33. `storio.getSocialHighlights(paramsOrOptions?, tenantHostOrOptions?)` *(New)*
+- **Endpoint:** `GET /api/v2/template/social-highlights/`
+- **Method Signature:** `storio.getSocialHighlights(paramsOrOptions?: ({ type?: StorioSocialItemType; featured?: boolean; page?: number; page_size?: number; limit?: number } & StorioFetchOptions) | string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioSocialHighlightsResponse | null>`
+- **Description:** Returns active synced social posts, videos, and reels (currently Facebook), newest `published_at` first (then newest `created_at`). Draft, archived, and removed items are excluded.
+- **Query Parameters Supported:**
+  - `type` (`'post' | 'video' | 'reel'`): Filter by item type (other values are ignored).
+  - `featured` (`boolean`): Backend treats `'true'`, `'1'`, `'yes'` (case-insensitive) as `true`.
+  - `page` (`number`): Page number (default `1`, min `1`).
+  - `page_size` (`number`): Items per page (default `9`, clamped `1`–`100`).
+  - `limit` (`number`): Alias for `page_size` when `page_size` is omitted (default `9`, clamped `1`–`100`).
+- **Notes:**
+  - `counts` reflects **all** active items grouped by `item_type` (unfiltered by `type` or `featured`); `count` is the filtered total.
+  - `page_info.url` is `https://www.facebook.com/<page_id>` when connected, or `""` otherwise. `page_info.logo_url` and `thumbnail_url` are `null` when unset.
+  - `photos` returns image URLs ordered by `sort_order`, then `id`.
+- **Verified Response Shape (`200 OK`, from `template_v2_social_highlights_api` & `PublicSocialItemSerializer`):**
+  ```json
+  {
+    "count": 2,
+    "page": 1,
+    "page_size": 9,
+    "page_count": 1,
+    "has_next": false,
+    "page_info": {
+      "name": "Demo School",
+      "url": "https://www.facebook.com/101",
+      "logo_url": "/media/uploads/page_logo.webp"
+    },
+    "counts": {
+      "all": 2,
+      "post": 1,
+      "video": 1,
+      "reel": 0
+    },
+    "data": [
+      {
+        "id": 1,
+        "platform": "facebook",
+        "item_type": "post",
+        "title": "Annual Science Fair",
+        "caption": "Highlights from today's exhibition.",
+        "permalink_url": "https://www.facebook.com/101/posts/123",
+        "embed_url": "",
+        "thumbnail_url": "/media/uploads/thumb.webp",
+        "photos": [
+          "/media/uploads/photo_1.webp"
+        ],
+        "is_featured": true,
+        "published_at": "2026-12-29T10:00:00Z"
+      }
+    ]
+  }
+  ```
+
+#### 34. `storio.getCalendarEvents(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/calendar/`
 - **Method Signature:** `storio.getCalendarEvents(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioCalendarEvent[] | null>`
 - **Description:** Returns academic calendar dates, holidays, and festival schedules ordered by `start_date`.
@@ -1145,7 +1213,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   ]
   ```
 
-#### 34. `storio.getCalendarSettings(tenantHostOrOptions?)` *(New)*
+#### 35. `storio.getCalendarSettings(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/calendar/settings/`
 - **Method Signature:** `storio.getCalendarSettings(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioCalendarSetting | null>`
 - **Description:** Returns the configured weekly weekend day numbers as a comma-separated string (`0` = Sunday … `5` = Friday, `6` = Saturday) so calendar grids highlight weekends accurately.
@@ -1156,10 +1224,11 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   }
   ```
 
-#### 35. `storio.getExamResults(paramsOrOptions?, tenantHostOrOptions?)` *(Updated with Query Filter)*
+#### 36. `storio.getExamResults(paramsOrOptions?, tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/exam-results/`
 - **Method Signature:** `storio.getExamResults(paramsOrOptions?: ({ exam_type?: string } & StorioFetchOptions) | string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioExamResult[] | null>`
-- **Description:** Returns published board and internal exam result summaries (with automatic fallback to legacy endpoint if V2 returns empty).
+- **Description:** Returns published school, public (board), and admission exam results, newest year first, then by name. Drafts are excluded. *(Falls back to `/api/management/exam-results/` if V2 returns empty.)*
+- **Field Note:** `year` is text and `pass_rate` includes its percent sign. `class_name`, `aplus_count`, `agrade_count`, and `file_url` may be `null`. For admission results, `passed` / `failed` mean selected / not selected.
 - **Query Parameters Supported:**
   - `exam_type` (`string`): `'school'`, `'public'`, or `'admission'`.
 - **Verified JSON Response Shape (Array):**
@@ -1186,7 +1255,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 11: Careers & Recruitment
 
-#### 36. `storio.getCareers(paramsOrOptions?, tenantHostOrOptions?)` *(Strongly Typed + Filter)*
+#### 37. `storio.getCareers(paramsOrOptions?, tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/careers/jobs/`
 - **Method Signature:** `storio.getCareers(paramsOrOptions?: ({ location?: string } & StorioFetchOptions) | string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioCareer[] | null>`
 - **Description:** Returns active job circulars ordered by newest first.
@@ -1221,7 +1290,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   ]
   ```
 
-#### 37. `storio.getJobDetail(slug, tenantHostOrOptions?)` *(Strongly Typed)*
+#### 38. `storio.getJobDetail(slug, tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/careers/jobs/${slug}/`
 - **Method Signature:** `storio.getJobDetail(slug: string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioCareer | null>`
 - **Description:** Fetches full circular details for an active job posting by `slug` (same object shape as `getCareers` items).
@@ -1230,7 +1299,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 12: National Education Board Notice Sync
 
-#### 38. `storio.getBoardNotices(tenantHostOrOptions?)`
+#### 39. `storio.getBoardNotices(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/board-notices/`
 - **Method Signature:** `storio.getBoardNotices(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioBoardNotice[] | null>`
 - **Description:** Returns notices fetched from the institution's configured national/regional Education Boards when enabled in Dashboard → Board Settings.
@@ -1248,73 +1317,20 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ---
 
-### Section 13: Online Admission Portal & Contact Form
+### Section 13: Centralized Admission Routes & Contact Form
 
-#### 39. `storio.getAdmissionFormConfig(tenantHostOrOptions?)`
-- **Endpoint:** `GET /api/v2/template/admission/form-config/current/`
-- **Method Signature:** `storio.getAdmissionFormConfig(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioAdmissionFormConfig | null>`
-- **Description:** Returns the current dynamic admission form fields, active flag, and deadline.
-- **Verified JSON Response Shape:**
-  ```json
-  {
-    "id": 1,
-    "title": "Admission Form 2026",
-    "description": "Complete all required fields accurately.",
-    "is_active": true,
-    "deadline": "2026-05-31",
-    "fields": [
-      { "id": "student_name", "label": "Student Name", "type": "text", "required": true, "order": 1 },
-      { "id": "email", "label": "Email Address", "type": "email", "required": true, "order": 2 },
-      { "id": "applying_grade", "label": "Applying For", "type": "select", "required": true, "options": ["Class 6", "Class 9"], "order": 3 }
-    ],
-    "created_at": "2026-01-01T08:00:00Z",
-    "updated_at": "2026-01-15T10:00:00Z"
-  }
-  ```
+Online admissions and authentication are managed centrally by Storio CMS. **Do not implement admission forms, OTP flows, or admission API calls inside templates.** Link directly to these relative routes:
 
-#### 40. `storio.sendAdmissionOTP(email, phone?, tenantHostOrOptions?)`
-- **Endpoint:** `POST /api/v2/template/admission/send-otp/`
-- **Method Signature:** `storio.sendAdmissionOTP(email: string, phoneOrTenantHost?: string | StorioFetchOptions, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioAdmissionOTPResponse | null>`
-- **Description:** Sends a 6-digit OTP to the applicant's `email` (and optional `phone` if SMS OTP is enabled on the tenant).
-- **Verified JSON Response (`200 OK`):**
-  ```json
-  {
-    "success": true,
-    "message": "Verification code sent to your email."
-  }
-  ```
+| Route | Purpose |
+| :--- | :--- |
+| `/apply` | Central online admission application form |
+| `/admission-circular` | Central admission circulars list & detail pages |
+| `/admission-portal` | Central student admission portal *(note the hyphen)* |
+| `/login` | Central user/staff login portal |
 
-#### 41. `storio.verifyAdmissionOTP(email, otpCode, tenantHostOrOptions?)`
-- **Endpoint:** `POST /api/v2/template/admission/verify-otp/`
-- **Method Signature:** `storio.verifyAdmissionOTP(email: string, otpCode: string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioAdmissionOTPResponse | null>`
-- **Description:** Verifies the applicant's 6-digit OTP before submitting the admission application.
-- **Verified JSON Response (`200 OK`):**
-  ```json
-  {
-    "success": true,
-    "message": "Email verified successfully"
-  }
-  ```
+*(Legacy SDK methods `getAdmissionFormConfig`, `sendAdmissionOTP`, `verifyAdmissionOTP`, and `submitAdmissionApplication` remain in `@storio/template-sdk` for backward compatibility only.)*
 
-#### 42. `storio.submitAdmissionApplication(formData, otpCode, tenantHostOrOptions?)`
-- **Endpoint:** `POST /api/v2/template/admission/applications/`
-- **Method Signature:** `storio.submitAdmissionApplication(formData: Record<string, unknown>, otpCode: string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioAdmissionApplicationResponse | null>`
-- **Description:** Submits the verified admission application (`{ form_data, otp_code }`) matching fields from `getAdmissionFormConfig()`.
-- **Verified JSON Response (`201 Created`):**
-  ```json
-  {
-    "id": 12,
-    "application_number": "APP-2026-00012",
-    "form_data": {
-      "student_name": "Zara Rahman",
-      "email": "applicant@example.com",
-      "applying_grade": "Class 9"
-    },
-    "submitted_at": "2026-03-10T11:15:00Z"
-  }
-  ```
-
-#### 43. `storio.submitContactMessage(formData, tenantHostOrOptions?)`
+#### 40. `storio.submitContactMessage(formData, tenantHostOrOptions?)`
 - **Endpoint:** `POST /api/v2/template/contact/`
 - **Method Signature:** `storio.submitContactMessage(formData: Record<string, unknown>, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioContactFormResponse | null>`
 - **Description:** Submits public contact inquiries (rate-limited for anonymous users at 5/hour).
@@ -1327,12 +1343,12 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 14: Dynamic Form Builder
 
-#### 44. `storio.getForms(tenantHostOrOptions?)` *(Added)*
+#### 41. `storio.getForms(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/forms/`
 - **Method Signature:** `storio.getForms(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioForm[] | null>`
 - **Description:** Returns all active dynamic forms created in **Dashboard → Form Builder**.
 
-#### 45. `storio.getForm(code, tenantHostOrOptions?)` *(Added)*
+#### 42. `storio.getForm(code, tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/forms/${code}/`
 - **Method Signature:** `storio.getForm(code: string, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioForm | null>`
 - **Description:** Fetches a single active form definition by its UUID `code` (defaults to `next: { revalidate: 0 }`). Returns `403` if inactive or `404` if not found.
@@ -1375,7 +1391,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   }
   ```
 
-#### 46. `storio.uploadFormFile(code, file, fieldIdOrOptions?, tenantHostOrOptions?)` *(Added)*
+#### 43. `storio.uploadFormFile(code, file, fieldIdOrOptions?, tenantHostOrOptions?)`
 - **Endpoint:** `POST /api/v2/template/forms/${code}/upload/`
 - **Method Signature:** `storio.uploadFormFile(formCode: string, file: File | Blob, fieldIdOrOptions?: string | StorioFetchOptions, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioFormUploadResponse | null>`
 - **Description:** Uploads a file/image attachment for a `file` or `image` field on an active form, enforcing that field's `maxSize` and `acceptedTypes`. Pass the returned `url` or `id` into `submitFormResponse()` `answers`.
@@ -1390,7 +1406,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   }
   ```
 
-#### 47. `storio.submitFormResponse(payload, tenantHostOrOptions?)` *(Added)*
+#### 44. `storio.submitFormResponse(payload, tenantHostOrOptions?)`
 - **Endpoint:** `POST /api/v2/template/forms/submit/`
 - **Method Signature:** `storio.submitFormResponse(payload: StorioFormSubmitPayload, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioFormSubmitResponse | null>`
 - **Description:** Submits user answers (`{ form: "<code>", answers: { "<fieldId>": value } }`) for an active form (`cache: 'no-store'`).
@@ -1405,10 +1421,13 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 15: Academics
 
-#### 48. `storio.getClassRoutines(tenantHostOrOptions?)`
+#### 45. `storio.getClassRoutines(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/academic/class-routines/`
 - **Method Signature:** `storio.getClassRoutines(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioClassRoutine[] | null>`
-- **Description:** Returns active weekly class routines with downloadable PDF (`routine_file_url`) and day-by-day `schedule` periods.
+- **Description:** Returns active weekly class routines (newest `academic_year` first) with downloadable PDF (`routine_file_url`) and day-by-day `schedule` periods.
+- **Notes:**
+  - Each period carries both SDK names (`period`, `teacher`, `room`) and older aliases (`period_number`, `teacher_name`, `room_no`).
+  - Backend also accepts `?class_name=`, `?section=`, `?shift=`, `?year=` (pass manually via `storio.apiFetch` until forwarded by `getClassRoutines`).
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -1426,7 +1445,17 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
         {
           "day": "Sunday",
           "periods": [
-            { "period": 1, "subject": "Mathematics", "teacher": "Dr. Doe", "room": "302", "start_time": "08:00", "end_time": "08:45" }
+            {
+              "period": 1,
+              "teacher": "Dr. Doe",
+              "room": "302",
+              "period_number": 1,
+              "subject": "Mathematics",
+              "teacher_name": "Dr. Doe",
+              "room_no": "302",
+              "start_time": "08:00",
+              "end_time": "08:45"
+            }
           ]
         }
       ],
@@ -1436,10 +1465,13 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   ]
   ```
 
-#### 49. `storio.getSyllabuses(tenantHostOrOptions?)`
+#### 46. `storio.getSyllabuses(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/academic/syllabuses/`
 - **Method Signature:** `storio.getSyllabuses(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioSyllabus[] | null>`
 - **Description:** Returns active curriculum syllabus documents and downloadable PDFs.
+- **Notes:**
+  - `file_size` is dynamically formatted from the actual uploaded file size (or `null` when no file is attached).
+  - Backend also accepts `?class_name=`, `?exam_type=`, `?year=` (pass manually via `storio.apiFetch` until forwarded by `getSyllabuses`).
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -1459,11 +1491,17 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   ]
   ```
 
-#### 50. `storio.getStudentStats(params?, tenantHostOrOptions?)`
-- **Endpoint:** `GET /api/v2/template/student-stats/`
+#### 47. `storio.getStudentStats(params?, tenantHostOrOptions?)` *(Updated)*
+- **Endpoint:** `GET /api/v2/template/student-stats/` *(alias: `GET /api/v2/template/students/`)*
 - **Method Signature:** `storio.getStudentStats(params?: { year?: number | string; program?: string }, tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioStudentStatsResponse | null>`
-- **Description:** Returns student enrollment statistics grouped by year, academic program, class, and stream.
-- **Query Parameters Supported:** `year`, `program`.
+- **Description:** Returns published student enrollment statistics grouped by year, academic program, class, and group, plus the school's dynamic table layout (`columns` and `rows`).
+- **Query Parameters Supported:** `year` (defaults to newest year with an `is_active: true` class), `program`.
+- **Table Rules:**
+  - `columns` lists visible columns left-to-right (built-in keys: `class`, `program`, `group`, `male`, `female`, `total`; custom columns: `custom_<id>` with `is_custom: true`).
+  - Hidden columns are omitted from the top level, `classes[]`, and `groups[]` — treat `program`, `groups`, `total_male`, `grand_total_male`, `total_female`, `grand_total_female`, `total_students`, and `grand_total` as optional.
+  - Without the `group` column, each class collapses into one merged row (custom column values joined with `", "`).
+  - Rows saved with only a total return `male: null`, `female: null` (not `0`).
+  - `custom_values` is stripped from `classes[]`; custom cell values appear on `rows[]`.
 - **Verified JSON Response Shape:**
   ```json
   {
@@ -1483,19 +1521,40 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
         "groups": [
           { "group_name": "Science", "sections": ["A", "B"], "total_male": 60, "total_female": 65, "total_students": 125 }
         ],
+        "sections": ["A", "B"],
+        "section_count": 2,
         "total_male": 60,
         "total_female": 65,
         "total_students": 125,
         "shift": "Morning",
         "order": 1,
+        "is_active": true,
         "created_at": "2026-02-01T08:00:00Z",
         "updated_at": "2026-02-01T08:00:00Z"
+      }
+    ],
+    "columns": [
+      { "key": "class", "name": "Class", "is_custom": false },
+      { "key": "group", "name": "Group", "is_custom": false },
+      { "key": "male", "name": "Boys", "is_custom": false },
+      { "key": "custom_7", "name": "Class teacher", "is_custom": true }
+    ],
+    "rows": [
+      {
+        "class_id": 23,
+        "class_name_en": "Class Ten",
+        "shift": "Morning",
+        "sections": ["A", "B"],
+        "class": "Class 10",
+        "group": "Science",
+        "male": 60,
+        "custom_7": "Rahim"
       }
     ]
   }
   ```
 
-#### 51. `storio.getAcademicPrograms(tenantHostOrOptions?)`
+#### 48. `storio.getAcademicPrograms(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/academic/programs/`
 - **Method Signature:** `storio.getAcademicPrograms(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioAcademicProgram[]>`
 - **Description:** Returns configured academic programs (always resolves to an array `[]`, never `null`).
@@ -1511,10 +1570,11 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 16: Citizen Charter & Institutional Compliance
 
-#### 52. `storio.getMpoInfo(tenantHostOrOptions?)`
+#### 49. `storio.getMpoInfo(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/mpo-info/`
 - **Method Signature:** `storio.getMpoInfo(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioMpoInfo | null>`
-- **Description:** Returns government Monthly Pay Order (MPO) status, teacher counts, and gazette documents.
+- **Description:** Returns government Monthly Pay Order (MPO) status, teacher counts, and gazette documents. Returns `{}` when nothing is saved or the record is a draft (`is_active: false`).
+- **Field Notes:** When `is_mpo_enlisted` is `false`, `mpo_code`, `mpo_date`, and `mpo_order_number` are `null`, `total_mpo_teachers` is `0`, and `"MPO Enlisted"` status is returned as `null`. `documents[]` includes `title` (same as `name`) and `uploaded_at` (nullable).
 - **Verified JSON Response Shape:**
   ```json
   {
@@ -1525,21 +1585,30 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
     "mpo_date": "2026-01-01",
     "mpo_order_number": "GOV-MPO-9876",
     "subtitle": "Official MPO Accreditation",
-    "description": "Government subsidized institution status",
+    "description": "The government pays the salaries of the enlisted teachers.",
     "total_mpo_teachers": 15,
     "total_non_mpo_teachers": 10,
     "documents": [
-      { "name": "MPO Gazette", "file_id": 53, "file_url": "/media/uploads/mpo_gazette.pdf" }
+      {
+        "id": "doc_1",
+        "name": "MPO Gazette",
+        "title": "MPO Gazette",
+        "document_type": "Government Gazette",
+        "file_id": 53,
+        "file_url": "/media/uploads/mpo_gazette.pdf",
+        "uploaded_at": "2026-01-05T08:28:54Z"
+      }
     ],
+    "is_active": true,
     "created_at": "2026-09-27T05:34:01Z",
     "updated_at": "2026-09-28T10:24:36Z"
   }
   ```
 
-#### 53. `storio.getInformationService(tenantHostOrOptions?)`
+#### 50. `storio.getInformationService(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/information-service/`
 - **Method Signature:** `storio.getInformationService(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioInformationService | null>`
-- **Description:** Returns the designated Right to Information (RTI) / Information Service Center desk details.
+- **Description:** Returns the designated Right to Information (RTI) / Information Service Center desk details. Returns `{}` when missing or draft (`is_active: false`). `description` is plain text (legacy records may contain HTML); `office_hours` is `"Days: start – end"`.
 - **Verified JSON Response Shape:**
   ```json
   {
@@ -1553,22 +1622,23 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
     "email": "info-desk@example.edu",
     "photo": 1,
     "photo_url": "/media/uploads/rti_officer.webp",
-    "office_hours": "09:00 AM - 04:00 PM (Sun - Thu)",
-    "description": "RTI Information Desk",
+    "office_hours": "Sunday to Thursday: 9:00 AM – 4:00 PM",
+    "description": "Submit a written application at the desk.",
     "services_offered": [
       "Admissions Info",
       "Transcript Inquiries",
       "Citizen Right to Information (RTI)"
     ],
+    "is_active": true,
     "created_at": "2026-09-27T05:34:01Z",
     "updated_at": "2026-09-28T10:17:32Z"
   }
   ```
 
-#### 54. `storio.getComplaintOfficer(tenantHostOrOptions?)`
+#### 51. `storio.getComplaintOfficer(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/complaint-officer/`
 - **Method Signature:** `storio.getComplaintOfficer(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioComplaintOfficer | null>`
-- **Description:** Returns Grievance Redress System (GRS) focal officer details and `complaint_process` (may be a plain string or structured step array depending on tenant configuration).
+- **Description:** Returns Grievance Redress System (GRS) focal officer details. Returns `{}` when missing or draft (`is_active: false`). `complaint_process` is plain text (one numbered step per line; legacy records may contain HTML or structured steps).
 - **Verified JSON Response Shape:**
   ```json
   {
@@ -1583,16 +1653,18 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
     "photo_url": "/media/uploads/grs_officer.webp",
     "description": "Handles student and guardian grievances.",
     "complaint_process": "1. Submit written application\n2. Review within 7 working days",
-    "office_hours": "08:00 AM - 05:00 PM (Sunday to Thursday)",
+    "office_hours": "Sunday to Thursday: 10:00 AM – 3:00 PM",
+    "is_active": true,
     "created_at": "2026-09-27T05:34:01Z",
     "updated_at": "2026-09-28T10:12:44Z"
   }
   ```
 
-#### 55. `storio.getHotlines(tenantHostOrOptions?)`
+#### 52. `storio.getHotlines(tenantHostOrOptions?)`
 - **Endpoint:** `GET /api/v2/template/hotlines/`
 - **Method Signature:** `storio.getHotlines(tenantHostOrOptions?: string | StorioFetchOptions): Promise<StorioHotline[] | null>`
-- **Description:** Returns active government and emergency helpline contacts sorted by `order`.
+- **Description:** Returns active government and emergency helpline contacts sorted by `order`, then `id`.
+- **Backend Query Param:** `?category=` accepts `emergency`, `child-women`, `government`, `anti-corruption`, `health`, `institution`, `general` *(not yet forwarded by `getHotlines`; use `storio.apiFetch` if filtering server-side)*.
 - **Verified JSON Response Shape (Array):**
   ```json
   [
@@ -1615,7 +1687,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ### Section 17: Dynamic Custom Collections & Core Fetcher
 
-#### 56. `storio.getCollection<T>(slug, options?)` *(Added)*
+#### 53. `storio.getCollection<T>(slug, options?)`
 - **Endpoint:** `GET /api/v2/collections/${slug}/`
 - **Method Signature:** `storio.getCollection<T = Record<string, unknown>>(slug: string, options?: StorioFetchOptions & { page?: number; pageSize?: number; sortBy?: string; expand?: string }): Promise<StorioCollectionResponse<T> | null>`
 - **Description:** Queries published items from a tenant's Custom Collection (Dashboard → Custom Collections), with pagination, sorting (`order`, `created_at`, `updated_at`, `id`), and optional batched relation expansion (`expand`).
@@ -1639,12 +1711,12 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
   }
   ```
 
-#### 57. `storio.getCollectionItem<T>(slug, itemId, options?)` *(Added)*
+#### 54. `storio.getCollectionItem<T>(slug, itemId, options?)`
 - **Endpoint:** `GET /api/v2/collections/${slug}/${itemId}/`
 - **Method Signature:** `storio.getCollectionItem<T = Record<string, unknown>>(slug: string, itemId: string, options?: StorioFetchOptions & { expand?: string }): Promise<StorioCollectionItem<T> | null>`
 - **Description:** Fetches a single published item by UUID from a Custom Collection (with optional `expand`).
 
-#### 58. `storio.apiFetch<T>(endpoint, options?)`
+#### 55. `storio.apiFetch<T>(endpoint, options?)`
 - **Method Signature:** `apiFetch<T>(endpoint: string, options?: StorioFetchOptions): Promise<T | null>`
 - **Description:** Low-level generic fetch wrapper used internally by all SDK methods. Automatically injects `x-tenant-host` (and server-side `Host`), handles `FormData` vs JSON headers, and supports `throwOnError: true` (throwing `StorioAPIError`).
 
@@ -1652,7 +1724,7 @@ await storio.getNotices({ search: 'exam', tenantHost: 'school.localhost', next: 
 
 ## 4. Complete TypeScript Type Definitions
 
-Below are the exact interfaces, union types, and error class exported by `@storio/template-sdk`:
+Below are the exact interfaces, union types, and error class exported by `@storio/template-sdk@1.0.1` (excluding the 4 legacy admission interfaces):
 
 ```typescript
 export interface StorioFetchOptions extends RequestInit {
@@ -2064,36 +2136,6 @@ export interface StorioCustomPage {
   updated_at?: string;
 }
 
-export interface StorioAdmissionField {
-  id: string;
-  label: string;
-  type?: string;
-  required?: boolean;
-  order?: number;
-  options?: string[];
-  logic?: Record<string, unknown>;
-  default?: unknown;
-}
-
-export interface StorioAdmissionFormConfig {
-  id?: number;
-  fields?: StorioAdmissionField[];
-  is_active?: boolean;
-  updated_at?: string;
-}
-
-export interface StorioAdmissionOTPResponse {
-  success: boolean;
-  message?: string;
-}
-
-export interface StorioAdmissionApplicationResponse {
-  application_number?: string;
-  success?: boolean;
-  message?: string;
-  error?: string;
-}
-
 export interface StorioContactFormResponse {
   success: boolean;
   message?: string;
@@ -2346,6 +2388,46 @@ export interface StorioVideoItem {
   is_featured?: boolean;
 }
 
+export type StorioSocialItemType = 'post' | 'video' | 'reel';
+
+export interface StorioSocialHighlight {
+  id: number;
+  platform: string;
+  item_type: StorioSocialItemType;
+  title: string;
+  caption: string;
+  permalink_url: string;
+  embed_url: string;
+  thumbnail_url: string | null;
+  photos: string[];
+  is_featured: boolean;
+  published_at: string | null;
+}
+
+export interface StorioSocialPageInfo {
+  name: string;
+  url: string;
+  logo_url?: string | null;
+}
+
+export interface StorioSocialCounts {
+  all: number;
+  post: number;
+  video: number;
+  reel: number;
+}
+
+export interface StorioSocialHighlightsResponse {
+  count: number;
+  page: number;
+  page_size: number;
+  page_count: number;
+  has_next: boolean;
+  page_info?: StorioSocialPageInfo;
+  counts?: StorioSocialCounts;
+  data: StorioSocialHighlight[];
+}
+
 export interface StorioCalendarEvent {
   id: number;
   title: string;
@@ -2443,13 +2525,29 @@ export interface StorioStudentStat {
   updated_at?: string;
 }
 
+export interface StorioStudentStatColumn {
+  key: string;
+  name: string;
+  is_custom: boolean;
+}
+
+export interface StorioStudentStatRow {
+  class_id: number;
+  class_name_en?: string | null;
+  shift?: string | null;
+  sections: string[];
+  [columnKey: string]: string | number | string[] | null | undefined;
+}
+
 export interface StorioStudentStatsResponse {
   academic_year: number;
-  grand_total_male: number;
-  grand_total_female: number;
-  grand_total: number;
+  grand_total_male?: number;
+  grand_total_female?: number;
+  grand_total?: number;
   total_sections: number;
   classes: StorioStudentStat[];
+  columns?: StorioStudentStatColumn[];
+  rows?: StorioStudentStatRow[];
 }
 
 export interface StorioAcademicProgram {
@@ -2543,7 +2641,7 @@ export interface StorioHotline {
 1. **Parallel Server Fetching:** Fetch independent layout, navigation, and page sections together with `Promise.all` to minimize Time to First Byte (TTFB).
 2. **Next.js Revalidation Strategy:**
    - **Theme customization, menu & layout:** Use `next: { revalidate: 0 }` so dashboard publishes take effect immediately.
-   - **High-velocity content (notices, blogs, events):** Default `revalidate: 60` or `revalidate: 0` when instant search/filtering is needed.
+   - **High-velocity content (notices, blogs, events, social highlights):** Default `revalidate: 60` or `revalidate: 0` when instant search/filtering is needed.
    - **Slow-changing profile data:** Use `next: { revalidate: 3600 }` or `86400`.
 3. **Structured Error Handling (`throwOnError` & `StorioAPIError`):**
    By default, the SDK logs a warning and returns `null` on failure. When submitting forms or debugging, pass `throwOnError: true` and catch `StorioAPIError`:
